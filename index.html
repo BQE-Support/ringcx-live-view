@@ -834,7 +834,9 @@
     } finally { pto.loading = false; }
   }
   function renderPto(j) {
-    var today = j.today, rows = j.rows || [];
+    var today = j.today;
+    // OT rows (e.g. "Francisco Holiday Coverage") are extra work, not time off: leave them out of this list.
+    var rows = (j.rows || []).filter(function (r) { return String(r.type || "").toLowerCase() !== "ot"; });
     var out = rows.filter(function (r) { return r.start <= today && r.end >= today; });
     var soon = rows.filter(function (r) { return r.start > today; });
     function row(r, isToday) {
@@ -844,7 +846,10 @@
       return "<div class='pto-row'><span>" + esc(r.name) + " <span class='muted tiny'>" + esc(r.type || "") + esc(hrs) + "</span></span><span class='when'>" + esc(when) + "</span></div>";
     }
     $("ptoList").innerHTML =
-      "<div class='pto-h'>Out today</div>" + (out.map(function (r) { return row(r, true); }).join("") || "<div class='muted tiny'>Nobody.</div>") +
+      "<div class='pto-h'>Out today</div>" +
+      (j.holidays || []).map(function (h) {
+        return "<div class='pto-row'><span>" + esc(h === "company" ? "Company holiday" : h + " holiday") + " <span class='muted tiny'>everyone in this office</span></span><span class='when'>today</span></div>";
+      }).join("") + (out.map(function (r) { return row(r, true); }).join("") || ((j.holidays || []).length ? "" : "<div class='muted tiny'>Nobody.</div>")) +
       "<div class='pto-h'>Coming up (7 days)</div>" + (soon.map(function (r) { return row(r, false); }).join("") || "<div class='muted tiny'>Nothing scheduled.</div>");
     $("ptoSub").textContent = "from the PTO calendar · " + fmtClock(pto.at) +
       (j.hidden ? " · " + j.hidden + " hidden (not an active RingCX user)" : "");
