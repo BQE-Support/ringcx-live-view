@@ -564,6 +564,7 @@
     // People whose hours don't follow daylight saving: roster times + 1h while Pacific is on PDT.
     NO_DST: ["Andrea Lopez", "Victor Guadarrama"],
     SHIFT_HOURS: 9,                                 // roster has no shift end: assume 8h work + 1h lunch
+    SHIFT_HOURS_BY_NAME: { "Francisco Gonzalez": 8 },   // people whose real shift is shorter (5:00 AM to 1:00 PM); everyone else uses SHIFT_HOURS
     OFFLINE_MIN: 5,                                  // logged out this long during the shift = on the watch
     OFFLINE_CRIT_MIN: 30,                            // ...red after this
     HIDDEN_SESSION_SEC: 90,                          // RingCX day total exceeds seen sessions by this = an unseen earlier login
@@ -1181,6 +1182,13 @@
     return h.indexOf("company") >= 0 || h.indexOf((pto.office || {})[normName(name)]) >= 0;
   }
 
+  // Shift length in hours: the roster has no end time, so SHIFT_HOURS unless the person is listed in SHIFT_HOURS_BY_NAME.
+  function shiftHoursOf(name) {
+    var k = normName(name), by = CONFIG.SHIFT_HOURS_BY_NAME || {};
+    var key = Object.keys(by).filter(function (x) { return normName(x) === k; })[0];
+    return key ? by[key] : CONFIG.SHIFT_HOURS;
+  }
+
   function offlineAgents() {
     if (!pto.schedule || !supNames || !dataFresh()) return [];   // need the roster, the supervisor list and today's live list first
     var n = nowIn("America/Los_Angeles"), nowMin = +n.hm.slice(0, 2) * 60 + +n.hm.slice(3, 5);
@@ -1193,7 +1201,7 @@
       var k = normName(s.name);
       if (live[k] || out[k] || holidayOff(s.name) || s.shift === null || s.days.indexOf(n.day) < 0) return;
       if (isSupervisorName(s.name, false) || CONFIG.LUNCH_EXCLUDE.some(function (x) { return normName(x) === k; })) return;
-      if (nowMin < s.shift + CONFIG.LOGIN_LATE_CRIT_MIN || nowMin >= s.shift + CONFIG.SHIFT_HOURS * 60) return;
+      if (nowMin < s.shift + CONFIG.LOGIN_LATE_CRIT_MIN || nowMin >= s.shift + shiftHoursOf(s.name) * 60) return;
       var seen = byName[k], offSec, reason;
       if (seen && seen.h.sup) return;
       // Logged out in their lunch period = at lunch. The 60 minutes run from when they left;
@@ -1238,7 +1246,7 @@
     return data.agents.filter(function (a) { return !isSupervisorName(fullName(a), isSupervisor(a)) && !isConflict(fullName(a)); }).map(function (a) {
       var s = sched[normName(fullName(a))];
       if (!s || s.shift === null || s.days.indexOf(n.day) < 0) return null;
-      var end = s.shift + CONFIG.SHIFT_HOURS * 60;
+      var end = s.shift + shiftHoursOf(fullName(a)) * 60;
       return nowMin > end ? { a: a, end: end, over: nowMin - end } : null;
     }).filter(Boolean).sort(function (x, y) { return y.over - x.over; });
   }
@@ -1405,12 +1413,12 @@
       var group = r.sup && (i === 0 || !rows[i - 1].sup)
         ? "<tr><td colspan='8' style='padding-top:14px'><div class='board-h' style='margin:0'>Supervisors</div></td></tr>" : "";
       var flag = r.missing || ((r.conf === "confirmed" || r.conf === "zd") && r.late !== null && r.late >= CONFIG.LOGIN_LATE_CRIT_MIN) ? "flag-crit" : (isLate(r) || isEarly(r) ? "flag-warn" : "");
-      var pastEnd = r.live && r.start !== null && nowMin > r.start + CONFIG.SHIFT_HOURS * 60;
+      var pastEnd = r.live && r.start !== null && nowMin > r.start + shiftHoursOf(r.name) * 60;
       var status = r.zd ? (r.zd.now !== "offline" ? "<span class='st st-green' style='font-weight:400'>In Zendesk: " + esc(r.zd.now) + "</span> <span class='muted tiny'>(no RingCX login)</span>"
           : "<span class='muted'>Offline in Zendesk · last seen " + fmtClock(r.zd.last) + " (no RingCX login)</span>")
         : r.missing ? "<span class='chip crit'>Not logged in yet</span>"
         : (r.live ? "<span class='st st-green' style='font-weight:400'>Logged in</span>" +
-            (pastEnd ? " <span class='chip warn'>Past shift end (" + clockOf(r.start + CONFIG.SHIFT_HOURS * 60) + ") by " + fmtShort((nowMin - r.start - CONFIG.SHIFT_HOURS * 60) * 60) + "</span> " + rcxLogoutLink(r.name) : "")
+            (pastEnd ? " <span class='chip warn'>Past shift end (" + clockOf(r.start + shiftHoursOf(r.name) * 60) + ") by " + fmtShort((nowMin - r.start - shiftHoursOf(r.name) * 60) * 60) + "</span> " + rcxLogoutLink(r.name) : "")
           : "<span class='muted'>Logged out" + (r.lastSeen ? " · last seen " + fmtClock(r.lastSeen) : "") + "</span>");
       return group + "<tr class='" + flag + "' data-lrow='" + esc(rowKey(r.id || "", r.name)) + "'><td>" + nameLink(r.id || "", r.name) + "</td>" +
         "<td class='num'>" + (r.start !== null ? clockOf(r.start) + (r.noDst ? " <span class='chip info' title='Hours do not follow daylight saving; roster time +1h while Pacific is on daylight time'>no DST</span>" : "") : "<span class='muted'>–</span>") + "</td>" +

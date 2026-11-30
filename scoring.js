@@ -606,7 +606,7 @@
         else { if (s && s.shift !== null ? s.days.indexOf(wd) < 0 : (wd === 0 || wd === 6)) continue; startMin = s && s.shift !== null ? s.shift : 8 * 60; }
         if (!keepPto && onPtoDay(name, ymd)) continue;
         var start = Date.parse(ptMidnightIsoOf(ymd)) + startMin * 60000;
-        if (start >= t) return start + CONFIG.SHIFT_HOURS * 3600000;
+        if (start >= t) { var by = CONFIG.SHIFT_HOURS_BY_NAME || {}, bk = Object.keys(by).filter(function (x) { return normName(x) === normName(name); })[0]; return start + (bk ? by[bk] : CONFIG.SHIFT_HOURS) * 3600000; }
       }
       return t + 24 * 3600000;
     }
