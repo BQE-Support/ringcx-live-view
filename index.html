@@ -88,6 +88,7 @@
   .inline-box td.wrap { overflow-wrap: anywhere; }
   a.name-link { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--ink-3); }
   a.name-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .trend-tbl th, .trend-tbl td { white-space: normal !important; } .trend-tbl th { vertical-align: bottom; } .trend-tbl th, .trend-tbl td { padding: 4px 6px; }
   button { font-family: var(--sans); }
 
   /* Layout: queues anchored top-left (sticky), everything else to the right */
@@ -2664,7 +2665,7 @@
       return "<div class='table-wrap'><table><thead><tr><th class='num'>#</th><th>Agent</th><th class='num' title='100-point scorecard: Ready 25, RNA (Email Team: pickup) 10, Start 5, Lunch 5, Tickets 23, Tickets/hr 15, ES 5, CSAT 12. Hover a score for its parts.'>Score</th><th class='num' title='Inbound queue calls answered / outbound calls dialed / follow-ups (call tickets from an earlier day publicly replied to or solved today)'>In/Out/Fol</th><th class='num'>Calls/hr</th><th class='num' title='New email and webform tickets they took today / follow-ups (email and webform tickets they replied to or solved without taking them today). Tickets created from calls are left out.'>Email/Fol</th><th class='num' title='Scored (10 points): calls answered + email/webform tickets taken + follow-ups, per logged-in hour, compared with their group&#39;s average today (phone agents or Email Team). Full at or above the average, none at half of it.'>Tickets/hr</th><th class='num'>Talk</th><th class='num' title='Calls that rang without an answer. Email Team: slow pickup time instead'>RNA</th><th class='num'>Ready</th><th class='num' title='Phone: first RingCX login. Email Team: first time online in Zendesk'>Start</th><th class='num'>Lunch</th><th class='num' title='Tickets past their deadline out of the tickets that came due or that they handled (the number in brackets = waiting on them now; click for the list)'>Tickets</th><th class='num' title='Share of their Zendesk tickets escalated to Jira as ES that L3 sent back for L1 to handle, weighted (Workaround, Cannot Reproduce and By Design count half; Fixed, GAL ticket, Feature Request and Migration don&#39;t count), last 30 days'>ES 30d</th><th class='num' title='Zendesk satisfaction: good ratings out of all good + bad ratings on their tickets, last 60 days (hover for counts and the help-desk rate)'>CSAT 60d</th><th class='num'>Logged in</th></tr></thead><tbody>" +
         (list.map(function (r, i) {
           return "<tr data-brow='" + esc(normName(r.name)) + "'><td class='num'>" + (r.offRank ? "" : (dir > 0 ? startRank + i : total - i)) + "</td>" +
-            "<td>" + esc(r.name) + emailTag(r) + (r.sup || hasSupTag(r.name) ? " <span class='chip info'>Supervisor</span>" : "") + unrankTag(r, true) + "</td>" +
+            "<td><a href='#' class='name-link' data-agent-trend='" + esc(r.name) + "' title='Show this person&#39;s last 4 weeks'>" + esc(r.name) + "</a>" + emailTag(r) + (r.sup || hasSupTag(r.name) ? " <span class='chip info'>Supervisor</span>" : "") + unrankTag(r, true) + "</td>" +
             boardCells(r).join("") + "</tr>" +
             (tkOpen["today|" + normName(r.name)] ? "<tr class='inline-drill'><td colspan='17'><div class='inline-box'>" + ticketListHtml(r, Date.now()) + "</div></td></tr>" : "");
         }).join("") || "<tr><td colspan='17' class='muted'>" + (abandons.all ? "Not enough people to rank yet." : "Loading today's calls…") + "</td></tr>") +
@@ -3833,6 +3834,66 @@
   }
   // Performance and Email Team drill-downs open right under the agent's row (2026-10-23), like the Agents table:
   // one persistent row moved into place after each redraw, so a playing recording isn't cut off.
+  // ---- 4-week trend (2026-12-01): click a name in Performance today to see that person's last 4 Sunday-to-Saturday
+  // weeks (this week so far plus 3 earlier), from the saved days (dayscores). A week is the average over the days
+  // they worked and were ranked; the team column is the average of the daily team averages.
+  var trend = { rows: null, at: 0, loading: false, err: "" };
+  function weekStartOf(ymd) { return addDaysYmd(ymd, -new Date(ymd + "T12:00:00Z").getUTCDay()); }
+  async function loadTrend() {
+    if (trend.loading || (trend.rows && Date.now() - trend.at < 10 * 60000)) return;
+    trend.loading = true; trend.err = "";
+    try {
+      var from = addDaysYmd(weekStartOf(ptYmd(0)), -21), j = await dayscoresApi("GET", "?from=" + from + "&to=" + ptYmd(1)), rows = {};
+      (j.days || []).forEach(function (x) { rows[String(x.day).slice(0, 10)] = x.data; });
+      trend.rows = rows; trend.at = Date.now();
+    } catch (e) { trend.err = e.message || "failed"; }
+    trend.loading = false; render();
+  }
+  function trendSpark(vals) {
+    var pts = vals.filter(function (v) { return v !== null; });
+    if (pts.length < 2) return "";
+    var w = 120, h = 22, lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), span = Math.max(hi - lo, 1), xs = vals.length - 1 || 1, d = "";
+    vals.forEach(function (v, i) { if (v === null) return; d += (d ? "L" : "M") + (i / xs * w).toFixed(1) + " " + (h - 2 - (v - lo) / span * (h - 4)).toFixed(1); });
+    return "<svg width='" + w + "' height='" + h + "' viewBox='0 0 " + w + " " + h + "' style='vertical-align:middle'><path d='" + d + "' fill='none' stroke='currentColor' stroke-width='1.5'/></svg>";
+  }
+  function renderTrend(box, name) {
+    var k = normName(name), html;
+    var head = "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><b>" + esc(name) + ", last 4 weeks</b><button class='btn' data-board-close>Close</button></div>";
+    if (!trend.rows) html = head + "<div class='muted'>" + (trend.err ? "Could not load saved days: " + esc(trend.err) : "Loading saved days…") + "</div>";
+    else {
+      var cur = weekStartOf(ptYmd(0)), weeks = [3, 2, 1, 0].map(function (b) { var f = addDaysYmd(cur, -7 * b); return { from: f, to: addDaysYmd(f, 6) }; });
+      var allVals = [], body = weeks.map(function (w, wi) {
+        var got = [], team = [], t = { answered: 0, outbound: 0, took: 0, late: 0, longLunch: 0 }, lost = {};
+        daysBetween(w.from, w.to).forEach(function (y) {
+          var rec = trend.rows[y], a = rec && rec.agents.filter(function (x) { return normName(x.name) === k; })[0];
+          if (rec && rec.team && rec.team.avg != null) team.push(rec.team.avg);
+          if (!a || a.unranked || a.early) { allVals.push(null); return; }
+          got.push(a.score); allVals.push(a.score);
+          t.answered += a.answered; t.outbound += a.outbound; t.took += a.took; t.late += a.late; t.longLunch += a.longLunch;
+          PART_MAX.forEach(function (pm) { if (a.parts[pm[0]] === undefined) return; var v = a.parts[pm[0]] === null ? pm[2] : a.parts[pm[0]]; lost[pm[1]] = (lost[pm[1]] || 0) + (pm[2] - v); });
+        });
+        var n = got.length, avg = n ? got.reduce(function (s, v) { return s + v; }, 0) / n : null;
+        w.avg = avg;
+        var tavg = team.length ? team.reduce(function (s, v) { return s + v; }, 0) / team.length : null;
+        var worst = Object.keys(lost).sort(function (a, b) { return lost[b] - lost[a]; })[0], wl = worst && n ? lost[worst] / n : 0;
+        var prev = wi ? weeks[wi - 1].avg : null, ch = avg !== null && prev !== null ? avg - prev : null;
+        var chTxt = ch === null ? "" : Math.abs(ch) < 0.5 ? "<span class='muted'>same</span>" : "<span class='" + (ch > 0 ? "good" : "hot") + "'>" + (ch > 0 ? "+" : "") + ch.toFixed(1) + "</span>";
+        return "<tr><td>" + esc(dayShort(w.from) + " to " + dayShort(w.to)) + (wi === 3 ? " <span class='muted tiny'>(so far)</span>" : "") + "</td>" +
+          "<td class='num'>" + n + "</td><td class='num'><b>" + (avg === null ? "<span class='muted'>n/a</span>" : avg.toFixed(1)) + "</b></td><td class='num'>" + chTxt + "</td>" +
+          "<td class='num'>" + (tavg === null ? "<span class='muted'>n/a</span>" : tavg.toFixed(1)) + "</td>" +
+          "<td class='num'>" + (n ? (t.answered / n).toFixed(1) : "") + "</td><td class='num'>" + (n ? (t.outbound / n).toFixed(1) : "") + "</td><td class='num'>" + (n ? (t.took / n).toFixed(1) : "") + "</td>" +
+          "<td class='num'>" + (n ? t.late : "") + "</td><td class='num'>" + (n ? t.longLunch : "") + "</td>" +
+          "<td>" + (wl >= 1 ? esc(worst) + " <span class='muted'>-" + (Math.round(wl * 10) / 10) + "/day</span>" : "") + "</td></tr>";
+      }).join("");
+      var any = allVals.some(function (v) { return v !== null; });
+      html = head + (any ? "<div class='table-wrap'><table class='wr-table trend-tbl' style='width:100%'><thead><tr><th title='Sunday to Saturday'>Week</th><th class='num'>Days</th><th class='num'>Avg score</th><th class='num'>Change</th><th class='num' title='Average of the daily team averages'>Team avg</th>" +
+        "<th class='num' title='Queue calls answered a day'>Calls/day</th><th class='num' title='Outbound calls a day'>Out/day</th><th class='num' title='Email and webform tickets taken a day'>Email/day</th>" +
+        "<th class='num' title='Days with a late start'>Late</th><th class='num' title='Days lunch ran over'>Long lunch</th><th>Most points lost</th></tr></thead><tbody>" + body + "</tbody></table></div>" +
+        "<div style='margin-top:6px'>Daily score " + trendSpark(allVals) + "</div>"
+        : "<div class='muted'>No saved days for this person in the last 4 weeks.</div>");
+    }
+    if (box.getAttribute("data-trend") !== html) { box.innerHTML = html; box.setAttribute("data-trend", html); }
+  }
   var boardInline = null;   // { kind: "calls" | "out" | "fu" | "ew", name, fresh }
   var boardTr = document.createElement("tr"); boardTr.className = "inline-drill";
   boardTr.innerHTML = "<td><div class='inline-box'></div></td>";
@@ -3840,8 +3901,9 @@
   function toggleBoardInline(kind, name) {
     var same = boardInline && boardInline.kind === kind && normName(boardInline.name) === normName(name);
     boardInline = same ? null : { kind: kind, name: name, fresh: true };
-    if (boardInline) boardBox.removeAttribute("data-kind");
+    if (boardInline) { boardBox.removeAttribute("data-kind"); boardBox.removeAttribute("data-trend"); }
     if (boardInline && (kind === "calls" || kind === "out")) loadAbandons(true);
+    if (boardInline && kind === "trend") loadTrend();
     render();
   }
   function placeBoardInline() {
@@ -3857,6 +3919,7 @@
     if (wrapEl) boardBox.style.width = Math.max(320, wrapEl.clientWidth - 14) + "px";
     if (row.nextSibling !== boardTr) row.parentNode.insertBefore(boardTr, row.nextSibling);
     var b = boardInline;
+    if (b.kind === "trend") { renderTrend(boardBox, b.name); return; }
     if (b.kind === "fu" || b.kind === "ew") renderAgentTickets(boardBox, "agent" + b.kind + ":" + b.name);
     else { renderCallDrill(boardBox, (b.kind === "out" ? "agentout:" : "agentcalls:") + b.name, b.fresh); b.fresh = false; }
     var c = boardBox.querySelector("[data-drill-close]");
@@ -4099,10 +4162,11 @@
     if (bc) { ev.preventDefault(); boardInline = null; render(); return; }
     var bl = ev.target.closest("#boardTop [data-agent-calls], #boardTop [data-agent-out], #boardTop [data-agent-fu], #boardTop [data-agent-ew], " +
       "#boardLow [data-agent-calls], #boardLow [data-agent-out], #boardLow [data-agent-fu], #boardLow [data-agent-ew], " +
-      "#boardAllList [data-agent-calls], #boardAllList [data-agent-out], #boardAllList [data-agent-fu], #boardAllList [data-agent-ew]");
+      "#boardAllList [data-agent-calls], #boardAllList [data-agent-out], #boardAllList [data-agent-fu], #boardAllList [data-agent-ew], " +
+      "#boardTop [data-agent-trend], #boardLow [data-agent-trend], #boardAllList [data-agent-trend]");
     if (bl && !bl.closest(".inline-drill")) {
       ev.preventDefault();
-      var bk = ["calls", "out", "fu", "ew"].filter(function (x) { return bl.hasAttribute("data-agent-" + x); })[0];
+      var bk = ["calls", "out", "fu", "ew", "trend"].filter(function (x) { return bl.hasAttribute("data-agent-" + x); })[0];
       toggleBoardInline(bk, bl.getAttribute("data-agent-" + bk));
       return;
     }
