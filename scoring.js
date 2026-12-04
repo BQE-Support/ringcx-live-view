@@ -390,7 +390,7 @@
         // end = when their status timer restarted after the ring, if it did between the two refreshes.
         var rnaNow = a.rna || 0;
         if (rnaNow > (h.rna || 0)) {
-          h.rnaEv = (h.rnaEv || []).concat([{ lo: h.rna == null ? null : (h.lastSeen || null), hi: fetchedAt, end: start > (h.lastSeen || 0) ? start : null, n: rnaNow - (h.rna || 0) }]);
+          h.rnaEv = (h.rnaEv || []).concat([{ lo: h.rna == null ? null : (h.lastSeen || null), hi: fetchedAt, end: start > (h.lastSeen || 0) ? start : null, n: rnaNow - (h.rna || 0), pb: h.rna == null ? null : (h.base || null) }]);   // pb = their status at the refresh before (2026-12-04)
         }
         if (h.label != null) {
           if (label !== h.label) {
@@ -555,12 +555,18 @@
       rnaMemo[key] = out;
       return out;
     }
+    var NO_CALL_BASES = { LUNCH: 1, BREAK: 1, "ON-BREAK": 1, AWAY: 1 };
     function rnaRing(e, c, h) {
       var ring = { t: e.end || e.hi, counted: true, sec: null, uii: "", from: "", queue: "",
         what: e.lo == null ? "Before tracking started; not found in the call report"
           : Date.now() - e.hi < 5 * 60000 ? "Not in the call report yet (it refreshes every 2 min)"
           : "No matching ring in the call report (it lists only the first agent a call reached)" };
-      if (!c) return ring;
+      if (!c) {
+        // RingCX only offers calls to Available agents (2026-12-04): a ring with no report row, whose last status before it was
+        // Lunch or Break, is a connection glitch, not a missed call (Vina 12/3: Lunch, logged out, RNA on reconnect). Not counted.
+        if (e.pb && NO_CALL_BASES[String(e.pb).toUpperCase()]) { ring.counted = false; ring.what = "They were on " + (/LUNCH/i.test(e.pb) ? "Lunch" : "Break") + " before it, so RingCX could not have offered a call"; }
+        return ring;
+      }
       var r = c.r, end = etMs(r.call_end_dts);
       ring.t = c.t; ring.uii = c.u; ring.from = fmtPhone(r.ANI); ring.queue = r.source_name || "";
       if (hungUpRinging(r)) {
