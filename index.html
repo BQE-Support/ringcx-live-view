@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3454D1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="scoring.js?v=7.16"></script>   <!-- scorecard rules (docs/_shared/scoring.js); bump ?v= when it changes -->
+<script src="scoring.js?v=7.17"></script>   <!-- scorecard rules (docs/_shared/scoring.js); bump ?v= when it changes -->
 <style>
   :root {
     --bg: #F5F6F9; --surface: #FFFFFF; --surface-alt: #ECEFF5; --border: #DDE1EA;
@@ -502,7 +502,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.16<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.17<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -577,7 +577,7 @@
     LOGIN_EARLY_ALERT_HOURS: 2,                      // the What to Watch alert shows until this long after their scheduled start
     // Email Team scorecard (2026-10-16): email-only agents, scored from their Zendesk statuses. SHARIK, Danish and
     // Alan do phone and email (call scorecard); Laura is Payroll; Victor and Adnan are supervisors.
-    EMAIL_AGENTS: ["Mohsin", "Bisma", "Sabreena Yaqoob"],
+    EMAIL_AGENTS: ["Mohsin Javed", "Bisma Ali", "Sabreena Yaqoob"],   // full names: Zendesk now shows them in full (first names only before, last scored 11-10); an exact name match is needed because "Mohsin Dar" is also a Zendesk agent
     EMAIL_WINDOWS: { "Christian Areja": [780, 1080] },   // email only 1-6 PM Pacific: Zendesk Email Support counts as Ready then (2026-11-11)
     READY_STATUSES: ["ES BOARD/ZD TKT. SWEEP", "ESCALATION SUPPORT"],// RingCX work statuses that count as Ready like Available (upper case; 2026-11-06)
     EMAIL_READY: ["Email Support", "online"],          // Zendesk statuses that count as ready
