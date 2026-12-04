@@ -1044,7 +1044,8 @@
     }
     function emailRnaCell(r) {
       var tip = "Email Team: slow pickup, ready time while the oldest New (unassigned) ticket had already waited " + CONFIG.EMAIL_PICKUP_MIN + " min of their own ready time (counts in place of RNA)";
-      return r.slow2Ms ? "<span class='warmn' title='" + esc(tip) + "'>slow " + fmtDur(r.slow2Ms / 1000) + "</span>" : "<span class='muted' title='" + esc(tip) + "'>0</span>";
+      // Shown only once it costs a point (2026-12-04): a few seconds of slow pickup rounds to full points, so it reads as 0.
+      return r.slow2Ms && r.parts && r.parts.pickup < 10 ? "<span class='warmn' title='" + esc(tip) + "'>slow " + fmtDur(r.slow2Ms / 1000) + "</span>" : "<span class='muted' title='" + esc(tip) + "'>0</span>";
     }
     function emailStartCell(r) {
       if (r.first === null) return "<span class='muted'>–</span>";
