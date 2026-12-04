@@ -1221,7 +1221,7 @@
       var rows = d.rows.concat(d.email || []).filter(function (r) { return !r.sup; });
       var scores = rows.filter(function (r) { return !r.offRank; }).map(function (r) { return r.score; });
       return {
-        v: 12, partial: d.from - Date.parse(ptMidnightIsoOf(ymd)) > 30 * 60000,
+        v: 13, partial: d.from - Date.parse(ptMidnightIsoOf(ymd)) > 30 * 60000,
         team: { answered: d.answered, abandoned: d.abandoned, talk: Math.round(d.talk), outbound: rows.reduce(function (t, r) { return t + (r.outbound || 0); }, 0),
           scored: rows.length, avg: scores.length ? scores.reduce(function (t, v) { return t + v; }, 0) / scores.length : null },
         agents: rows.map(function (r) {
