@@ -3849,12 +3849,53 @@
     } catch (e) { trend.err = e.message || "failed"; }
     trend.loading = false; render();
   }
-  function trendSpark(vals) {
-    var pts = vals.filter(function (v) { return v !== null; });
-    if (pts.length < 2) return "";
-    var w = 120, h = 22, lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts), span = Math.max(hi - lo, 1), xs = vals.length - 1 || 1, d = "";
-    vals.forEach(function (v, i) { if (v === null) return; d += (d ? "L" : "M") + (i / xs * w).toFixed(1) + " " + (h - 2 - (v - lo) / span * (h - 4)).toFixed(1); });
-    return "<svg width='" + w + "' height='" + h + "' viewBox='0 0 " + w + " " + h + "' style='vertical-align:middle'><path d='" + d + "' fill='none' stroke='currentColor' stroke-width='1.5'/></svg>";
+  // Daily score chart (2026-12-04): one dot per worked day, week bands, dashed team average, click a dot for that day's detail.
+  function trendChart(days, sel) {
+    var W = 840, H = 150, pl = 12, pr = 12, pt = 24, pb = 32, n = days.length, step = (W - pl - pr) / (n - 1), nums = [];
+    days.forEach(function (d) { if (d.a) nums.push(d.a.score); if (d.rec && d.rec.team && d.rec.team.avg != null) nums.push(d.rec.team.avg); });
+    if (!nums.length) return "";
+    var lo = Math.floor((Math.min.apply(null, nums) - 2) / 5) * 5, hi = Math.ceil((Math.max.apply(null, nums) + 2) / 5) * 5;
+    if (hi - lo < 10) hi = lo + 10;
+    function X(i) { return pl + i * step; }
+    function Y(v) { return pt + (hi - v) / (hi - lo) * (H - pt - pb); }
+    var s = "<svg viewBox='0 0 " + W + " " + H + "' style='width:100%;max-width:" + W + "px;height:auto;display:block;font-family:inherit'>";
+    for (var w = 0; w < 4; w++) if (w % 2 === 0) s += "<rect x='" + (X(w * 7) - step / 2).toFixed(1) + "' y='4' width='" + (step * 7).toFixed(1) + "' height='" + (H - 8) + "' rx='6' fill='var(--surface-alt)' opacity='.7'/>";
+    var tp = "", sp = "";
+    days.forEach(function (d, i) {
+      var tv = d.rec && d.rec.team && d.rec.team.avg != null ? d.rec.team.avg : null;
+      if (tv !== null) tp += (tp ? "L" : "M") + X(i).toFixed(1) + " " + Y(tv).toFixed(1);
+      if (d.a) sp += (sp ? "L" : "M") + X(i).toFixed(1) + " " + Y(d.a.score).toFixed(1);
+    });
+    if (tp) s += "<path d='" + tp + "' fill='none' stroke='var(--ink-3)' stroke-width='1.2' stroke-dasharray='4 3'/>";
+    if (sp) s += "<path d='" + sp + "' fill='none' stroke='var(--accent)' stroke-width='2' stroke-linejoin='round'/>";
+    var letters = ["S", "M", "T", "W", "T", "F", "S"], today = ptYmd(0);
+    days.forEach(function (d, i) {
+      var x = X(i), dow = i % 7;
+      s += "<text x='" + x.toFixed(1) + "' y='" + (H - 16) + "' text-anchor='middle' font-size='10' fill='var(--ink-3)'" + (d.y === today ? " font-weight='700'" : "") + ">" + letters[dow] + "</text>";
+      if (dow === 0 || d.y === today) { var dt = new Date(d.y + "T12:00:00Z"); s += "<text x='" + x.toFixed(1) + "' y='" + (H - 4) + "' text-anchor='middle' font-size='9' fill='var(--ink-3)'>" + (dt.getUTCMonth() + 1) + "/" + dt.getUTCDate() + "</text>"; }
+      if (!d.a) return;
+      var tv = d.rec && d.rec.team && d.rec.team.avg != null ? d.rec.team.avg : null, on = sel === d.y;
+      var col = tv === null ? "var(--accent)" : d.a.score >= tv ? "var(--good)" : "var(--critical)";
+      s += "<g data-trend-day='" + d.y + "' style='cursor:pointer'><title>" + esc(dayShort(d.y)) + ": " + d.a.score.toFixed(1) + (tv !== null ? " (team " + tv.toFixed(1) + ")" : "") + ". Click for detail.</title>" +
+        "<circle cx='" + x.toFixed(1) + "' cy='" + Y(d.a.score).toFixed(1) + "' r='12' fill='transparent'/>" +
+        "<circle cx='" + x.toFixed(1) + "' cy='" + Y(d.a.score).toFixed(1) + "' r='" + (on ? 7 : 5) + "' fill='" + col + "' stroke='" + (on ? "var(--ink)" : "var(--surface)") + "' stroke-width='" + (on ? 2.5 : 1.5) + "'/>" +
+        "<text x='" + x.toFixed(1) + "' y='" + (Y(d.a.score) - 10).toFixed(1) + "' text-anchor='middle' font-size='10' font-weight='" + (on ? 700 : 400) + "' fill='var(--ink-2)'>" + Math.round(d.a.score) + "</text></g>";
+    });
+    return s + "</svg>";
+  }
+  function trendDayDetail(d) {
+    var a = d.a, tv = d.rec && d.rec.team && d.rec.team.avg != null ? d.rec.team.avg : null;
+    var diff = tv === null ? "" : " <span class='" + (a.score >= tv ? "good" : "hot") + "'>(" + (a.score >= tv ? "+" : "") + (a.score - tv).toFixed(1) + " vs team " + tv.toFixed(1) + ")</span>";
+    var parts = PART_MAX.map(function (pm) {
+      if (a.parts[pm[0]] === undefined) return "";
+      var na = a.parts[pm[0]] === null, v = na ? pm[2] : a.parts[pm[0]], lost = pm[2] - v;
+      return "<span style='display:inline-block;margin:2px 14px 2px 0'>" + esc(pm[1]) + " <b" + (lost >= 1 ? " class='hot'" : "") + ">" + (Math.round(v * 10) / 10) + "/" + pm[2] + "</b>" + (na ? " <span class='muted tiny'>n/a</span>" : "") + "</span>";
+    }).join("");
+    return "<div style='margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-alt)'>" +
+      "<div style='margin-bottom:4px'><b>" + esc(dayShort(d.y)) + "</b>, score <b>" + a.score.toFixed(1) + "</b>" + diff + "</div>" +
+      "<div class='tiny muted' style='margin-bottom:2px'>Points earned by part (red = 1 or more lost)</div><div>" + parts + "</div>" +
+      "<div style='margin-top:4px' class='tiny'>Calls answered <b>" + a.answered + "</b> &middot; Outbound <b>" + a.outbound + "</b> &middot; Tickets taken <b>" + a.took + "</b> &middot; " +
+      (a.late ? "<span class='hot'>Late start</span>" : "On time") + " &middot; " + (a.longLunch ? "<span class='hot'>Long lunch</span>" : "Lunch ok") + "</div></div>";
   }
   function renderTrend(box, name) {
     var k = normName(name), html;
@@ -3862,11 +3903,12 @@
     if (!trend.rows) html = head + "<div class='muted'>" + (trend.err ? "Could not load saved days: " + esc(trend.err) : "Loading saved days…") + "</div>";
     else {
       var cur = weekStartOf(ptYmd(0)), weeks = [3, 2, 1, 0].map(function (b) { var f = addDaysYmd(cur, -7 * b); return { from: f, to: addDaysYmd(f, 6) }; });
-      var allVals = [], body = weeks.map(function (w, wi) {
+      var allVals = [], days = [], body = weeks.map(function (w, wi) {
         var got = [], team = [], t = { answered: 0, outbound: 0, took: 0, late: 0, longLunch: 0 }, lost = {};
         daysBetween(w.from, w.to).forEach(function (y) {
           var rec = trend.rows[y], a = rec && rec.agents.filter(function (x) { return normName(x.name) === k; })[0];
           if (rec && rec.team && rec.team.avg != null) team.push(rec.team.avg);
+          days.push({ y: y, rec: rec, a: a && !a.unranked && !a.early ? a : null });
           if (!a || a.unranked || a.early) { allVals.push(null); return; }
           got.push(a.score); allVals.push(a.score);
           t.answered += a.answered; t.outbound += a.outbound; t.took += a.took; t.late += a.late; t.longLunch += a.longLunch;
@@ -3889,7 +3931,10 @@
       html = head + (any ? "<div class='table-wrap'><table class='wr-table trend-tbl' style='width:100%'><thead><tr><th title='Sunday to Saturday'>Week</th><th class='num'>Days</th><th class='num'>Avg score</th><th class='num'>Change</th><th class='num' title='Average of the daily team averages'>Team avg</th>" +
         "<th class='num' title='Queue calls answered a day'>Calls/day</th><th class='num' title='Outbound calls a day'>Out/day</th><th class='num' title='Email and webform tickets taken a day'>Email/day</th>" +
         "<th class='num' title='Days with a late start'>Late</th><th class='num' title='Days lunch ran over'>Long lunch</th><th>Most points lost</th></tr></thead><tbody>" + body + "</tbody></table></div>" +
-        "<div style='margin-top:6px'>Daily score " + trendSpark(allVals) + "</div>"
+        "<div style='margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap'><b style='font-size:14px'>Daily score</b>" +
+        "<span class='tiny muted'>Click a day for detail. Dot is green at or above the team average, red below. Dashed line is the team average.</span></div>" +
+        "<div style='margin-top:4px'>" + trendChart(days, boardInline && boardInline.day) + "</div>" +
+        (function () { var sd = boardInline && boardInline.day && days.filter(function (d) { return d.y === boardInline.day && d.a; })[0]; return sd ? trendDayDetail(sd) : ""; })()
         : "<div class='muted'>No saved days for this person in the last 4 weeks.</div>");
     }
     if (box.getAttribute("data-trend") !== html) { box.innerHTML = html; box.setAttribute("data-trend", html); }
@@ -4158,6 +4203,8 @@
       return;
     }
     // Calls number in the Agents table: that agent's calls today, with recordings.
+    var tdy = ev.target.closest("[data-trend-day]");
+    if (tdy && boardInline && boardInline.kind === "trend") { ev.preventDefault(); var dy = tdy.getAttribute("data-trend-day"); boardInline.day = boardInline.day === dy ? null : dy; render(); return; }
     var bc = ev.target.closest("[data-board-close]");
     if (bc) { ev.preventDefault(); boardInline = null; render(); return; }
     var bl = ev.target.closest("#boardTop [data-agent-calls], #boardTop [data-agent-out], #boardTop [data-agent-fu], #boardTop [data-agent-ew], " +
