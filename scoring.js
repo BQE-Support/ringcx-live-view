@@ -733,6 +733,9 @@
     // Each ticket counts once. Scored against their group's average that day (phone agents, or the Email Team; total
     // tickets / total hours of everyone in the group logged in 2h+): 10 at or above it, 0 at half of it, in proportion
     // between. Under 2 logged-in hours = not judged (full points). Comparing with the same day keeps slow days fair.
+    // Phone-only agents (CONFIG.PHONE_ONLY_IDS, 2026-12-15: in no Zendesk group that can pick email from the queue):
+    // email/webform taken is left out, and they are compared with the phone group's calls + follow-ups per hour.
+    function isPhoneOnly(r) { return !r.email && (CONFIG.PHONE_ONLY_IDS || []).indexOf(String(r.id)) >= 0; }
     function tphUnits(r) {
       var w = r.work || { tookEmail: 0, tookWeb: 0, ewList: [] };
       var emailFol = (w.ewList || []).filter(function (t) { return !t[2] && (t[3] || t[4]); }).length;
@@ -745,12 +748,14 @@
       var judged = rows.filter(function (r) { return !r.sup && !r.unranked && (r.login || 0) >= CONFIG.TPH_MIN_LOGIN_SEC; });
       var units = judged.reduce(function (s, r) { return s + r.tph.total; }, 0), hrs = judged.reduce(function (s, r) { return s + r.tph.hrs; }, 0);
       var avg = hrs > 0 ? units / hrs : 0;
+      var units2 = judged.reduce(function (s, r) { return s + r.tph.calls + r.tph.fol; }, 0), avg2 = hrs > 0 ? units2 / hrs : 0;
       rows.forEach(function (r) {
         var u = r.tph; u.avg = avg;
+        if (isPhoneOnly(r)) { u.phoneOnly = true; u.total = u.calls + u.fol; u.rate = u.hrs > 0 ? u.total / u.hrs : 0; u.avg = avg2; }
         if ((r.login || 0) < CONFIG.TPH_MIN_LOGIN_SEC) { u.pts = null; u.why = "Under " + CONFIG.TPH_MIN_LOGIN_SEC / 3600 + " logged-in hours: not judged, full points"; return; }
         if (!S.waits.work) { u.pts = null; u.why = "Email/webform work not loaded yet: not judged"; return; }
         if (!(avg > 0)) { u.pts = null; u.why = "No group average yet: not judged"; return; }
-        u.pts = Math.round(W.vol * Math.max(0, Math.min(1, (u.rate / avg - 0.5) / 0.5)));
+        u.pts = Math.round(W.vol * Math.max(0, Math.min(1, (u.rate / u.avg - 0.5) / 0.5)));
       });
     }
     // Puts the scorecard on each row: r.score, r.parts (ready, rna or pickup, start, lunch, tickets, es, vol, csat),
@@ -1008,7 +1013,7 @@
       var p = r.parts, tk = r.tk, e = r.es2, v = r.tph || {};
       return "Ready " + p.ready + "/25" + (r.ready == null ? " (not enough time watched yet)" : "") + (r.email ? " · Pickup " + p.pickup + "/10" : " · RNA " + p.rna + "/10") + " · Start " + p.start + "/5 · Lunch " + p.lunch + "/5 · " +
         "Tickets " + p.tickets + "/23" + (tk ? " (" + tk.late.length + " late of " + tk.owned + " due or handled" + (tk.badN ? ", " + tk.badN + " 2+ days late counted twice" : "") + ")" : " (not loaded yet)") + " · " +
-        "Tickets/hr " + p.vol + "/15" + (v.pts == null ? " (not judged)" : " (" + (v.rate || 0).toFixed(1) + " vs group " + (v.avg || 0).toFixed(1) + ")") + " · " +
+        "Tickets/hr " + p.vol + "/15" + (v.pts == null ? " (not judged)" : " (" + (v.rate || 0).toFixed(1) + " vs group " + (v.avg || 0).toFixed(1) + (v.phoneOnly ? ", phone-only: calls + follow-ups" : "") + ")") + " · " +
         "ES " + p.es + "/5" + (e && e.rate !== null ? " (" + (e.rate * 100).toFixed(1) + "%)" : "") + " · CSAT " + p.csat + "/12. 100 = every part met.";
     }
     function ticketCell(r) {
@@ -1256,7 +1261,7 @@
         case "Email/Fol":
           return pl(took, "email or webform ticket") + " you took today · " + pl(efol, "follow-up") + " (email and webform tickets you replied to or solved without taking them today).";
         case "Tickets/hr":
-          return (u.total || 0) + " tickets in " + fmtDur(r.login) + ": " + (u.calls || 0) + " calls + " + (u.taken || 0) + " email/webform taken + " + (u.fol || 0) + " follow-ups. " +
+          return (u.total || 0) + " tickets in " + fmtDur(r.login) + ": " + (u.calls || 0) + " calls + " + (u.phoneOnly ? "" : (u.taken || 0) + " email/webform taken + ") + (u.fol || 0) + " follow-ups" + (u.phoneOnly ? " (phone only: email/webform taken isn't counted)" : "") + ". " +
             (u.pts == null ? "Not judged yet (under 2 logged-in hours): 15/15." : p.vol + "/15 points.");
         case "Talk":
           return r.email ? "" : "Talk time on your answered calls today.";
