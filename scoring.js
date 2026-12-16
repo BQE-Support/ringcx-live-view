@@ -415,6 +415,11 @@
           h.seenSec = (h.seenSec || 0) + gap;
           if (h.base === "LUNCH" || h.base === "ON-BREAK") h.offSec = (h.offSec || 0) + gap;   // left out of Ready (2026-10-30)
           if (h.base === "AVAILABLE" || h.base === "ONCALL" || (CONFIG.READY_STATUSES || []).indexOf(String(h.label || "").toUpperCase()) >= 0) h.readySec = (h.readySec || 0) + gap;   // + work statuses that count as ready (2026-11-06)
+          else if (h.base !== "LUNCH" && h.base !== "ON-BREAK") {
+            // Not-ready stretches (2026-12-16): a Teams call inside one counts as Ready (teamsCredit). Lunch and Break never do.
+            var nrFrom = fetchedAt - gap * 1000, nr = h.nrIv || (h.nrIv = []), nrLast = nr[nr.length - 1];
+            if (nrLast && nrFrom - nrLast[1] < 1000) nrLast[1] = fetchedAt; else nr.push([nrFrom, fetchedAt]);
+          }
           if (h.base === "AVAILABLE") h.availSec = (h.availSec || 0) + gap;   // Agents table "Avail today"
         }
         if (!h.firstSeen) h.firstSeen = fetchedAt;
@@ -1059,6 +1064,16 @@
       return "<span class='muted' title='" + esc(tip) + "'>" + (r.firstUnsure ? "?" : "ok") + "</span>";
     }
     var dash = "<span class='muted'>–</span>";
+    // Teams calls count as Ready (2026-12-16): seconds of the agent's Teams calls (S.teamsFor(name) = [[start, end]] ms,
+    // from the teams-presence function) that fall inside their not-ready time. Time RingCX already counts as ready, and
+    // Lunch and Break, are never in h.nrIv, so nothing counts twice.
+    function teamsCredit(name, h) {
+      var calls = S.teamsFor ? S.teamsFor(name) || [] : [], iv = (h && h.nrIv) || [], sec = 0;
+      calls.forEach(function (c) {
+        iv.forEach(function (x) { var o = Math.min(c[1], x[1]) - Math.max(c[0], x[0]); if (o > 0) sec += o / 1000; });
+      });
+      return sec;
+    }
     function boardRows() {
       var calls = callIndex();   // "Last, First" -> { uiis, talk }
       var people = {};
@@ -1103,7 +1118,8 @@
         var credit = (isEmailAgent(n) || emailWindow(n)) ? emailCredit(n, S.hist.agents[p.id]) : { ready: 0, seen: 0 }, seenAll = p.seen + credit.seen;
         // Lunch and Break time don't count for or against Ready (2026-10-30): it's measured against the rest of the logged-in time.
         var readyBase = seenAll - (p.off || 0);
-        var readyShare = seenAll >= 1800 && readyBase > 0 ? Math.min(1, (p.ready + credit.ready) / readyBase) : 0.5;
+        var teamsSec = teamsCredit(n, S.hist.agents[p.id]);
+        var readyShare = seenAll >= 1800 && readyBase > 0 ? Math.min(1, (p.ready + credit.ready + teamsSec) / readyBase) : 0.5;
         p.seen = seenAll;
         // Lunch overrun today (timed from when they actually went): -5 at 5+ min over, -10 at 15+.
         var L = lunchFor(S.hist.agents[p.id], schedFor(n), !!live), ll = lunchLevel(L);
@@ -1130,7 +1146,7 @@
         var score = parts.ready + parts.rna + parts.start + parts.lunch + (tk ? tk.pts : 15) + parts.es + parts.csat;
         out.push({ name: n, id: p.id,
           sup: p.sup, answered: answered, talk: c.talk, perHr: perHr, rna: p.rna, ready: ready, login: p.login, score: score, parts: parts, tk: tk, esr: esr, csat: csr,
-          work: workFor(n), emailCreditSec: credit.ready, outbound: outboundCount(n), followups: followupsFor(n),
+          work: workFor(n), emailCreditSec: credit.ready, teamsSec: teamsSec, outbound: outboundCount(n), followups: followupsFor(n),
           lunchOver: L && L.over >= CONFIG.LUNCH_OVER_WARN_MIN ? Math.round(L.over) : 0, lunchLvl: ll, lateMin: lateMin, lateConf: lg.conf || null,
           lunchFrom: L ? L.from : null, lunchTo: L ? L.to : null });
       });
@@ -1270,7 +1286,7 @@
             : pl(r.rna || 0, "call") + " missed or declined. 0 = 10 points, 1 = 5, 2 or more = 0. " + p.rna + "/10.";
         case "Ready":
           return r.ready == null ? "Not judged until you've been logged in 30 minutes." :
-            Math.round(r.ready * 100) + "% of your logged-in time (Lunch and Break left out) was " + (r.email ? "Email Support or online" : "Available, Engaged or Transition") + ". 25 × " + Math.round(r.ready * 100) + "% = " + p.ready + "/25.";
+            Math.round(r.ready * 100) + "% of your logged-in time (Lunch and Break left out) was " + (r.email ? "Email Support or online" : "Available, Engaged or Transition") + (r.teamsSec >= 60 ? " (including " + Math.round(r.teamsSec / 60) + " min on Teams calls)" : "") + ". 25 × " + Math.round(r.ready * 100) + "% = " + p.ready + "/25.";
         case "Start":
           return r.lateMin ? "First login " + Math.round(r.lateMin) + " min after your scheduled start. 5-14 min late = 3/5, more = 0. " + p.start + "/5." : "On time. " + p.start + "/5.";
         case "Lunch":
