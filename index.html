@@ -528,7 +528,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.24<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.25<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -680,9 +680,10 @@
     TPH_MIN_LOGIN_SEC: 7200,                          // Tickets/hr: under 2 logged-in hours = not judged
     ROLLBACK_IDS: ["3299715"],   // who sees "Roll back" beside the version (the rollback function checks too)
     // Seasonal theme, the third choice on the Theme button (2026-12-16). "winter" now; "harvest" is the fall theme, saved
-    // for next October. null turns the seasonal choice off. SEASON_IDS = who gets it (Harvest trial began 2026-10-27).
+    // for next October. null turns the seasonal choice off. SEASON_IDS = who gets it: "all", or a list of RingCX agent IDs
+    // (Harvest trial began 2026-10-27 for one supervisor; Winter opened to everyone 2026-12-16).
     SEASON_THEME: "winter",
-    SEASON_IDS: ["3299715"],
+    SEASON_IDS: "all",
     L2_LOGINS_MANAGERS_ONLY: ["Adnan Bakshi", "Daniel Suyo", "Joel Cazares", "Paulina Leal", "Salvador Rojas"]   // 2026-10-15; Peter counts as L1
   };
   var IS_LOCAL_DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === "8765";
@@ -747,7 +748,7 @@
   var ui = load(UI_KEY) || {};
   function themeViewerId() { try { return session ? myAgentId() : null; } catch (x) { return null; } }
   var SEASONAL = ["harvest", "winter"];
-  function seasonOk() { var id = themeViewerId(); return !!CONFIG.SEASON_THEME && !!id && CONFIG.SEASON_IDS.indexOf(String(id)) >= 0; }
+  function seasonOk() { var id = themeViewerId(); return !!CONFIG.SEASON_THEME && (CONFIG.SEASON_IDS === "all" || (!!id && CONFIG.SEASON_IDS.indexOf(String(id)) >= 0)); }
   function applyTheme() {
     var id = themeViewerId(), t = (id && ui.themes && ui.themes[id]) || ui.theme;
     if (SEASONAL.indexOf(t) >= 0) t = seasonOk() ? CONFIG.SEASON_THEME : null;   // a saved seasonal choice follows the season; a shared browser's doesn't carry to others
