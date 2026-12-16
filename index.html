@@ -503,7 +503,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.19<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.21<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -965,14 +965,14 @@
     // The newest change normally IS the current status; show it live instead of a separate "now" row.
     var newestIsNow = !outNow && h.label && ev.length && Math.abs(h.start - ev[0].t) < 60000;
     var zNow = zohoWin(log.name, h.start || 0, Infinity, false);
-    var nowRow = h.label && !newestIsNow && !outNow ? "<tr><td>" + fmtClock(h.start) + "</td><td><b>" + esc(h.label) + "</b> (now)" + zohoChipLv(zNow) + "</td><td></td><td class='num'>" + count(Math.max(0, (Date.now() - h.start) / 1000 - elapsed())) + "</td><td>" + actCell(log.name, h.start, nowMs, true) + "</td></tr>" +
+    var nowRow = h.label && !newestIsNow && !outNow ? "<tr><td>" + fmtClock(h.start) + "</td><td><b>" + esc(h.label) + "</b> (now)" + zohoChipLv(zNow) + teamsChipLv(log.name, h.start, nowMs) + "</td><td></td><td class='num'>" + count(Math.max(0, (Date.now() - h.start) / 1000 - elapsed())) + "</td><td>" + actCell(log.name, h.start, nowMs, true) + "</td></tr>" +
       actRow(log.name, h.start, nowMs, true, zohoNestedHtml(zNow)) : "";
     var rows = ev.map(function (x, i) {
       var lasted;
       // The window this status covered: until the next change (or now / the current status's start).
       var live = i === 0 && (newestIsNow || !h.label), until = i === 0 ? (live ? nowMs : h.start) : ev[i - 1].t;
       if (x.gap) {
-        return "<tr class='muted'><td>" + fmtClock(x.t) + "</td><td><i>Logged out</i></td><td></td><td class='num'" + (x.open ? ">" : " title='Back at " + fmtClock(x.back) + "'>") + fmtDur(Math.max(0, (x.back - x.t) / 1000)) + (x.open ? " (now)" : "") + "</td><td>" + actCell(log.name, x.t, x.back, !!x.open) + "</td></tr>" +
+        return "<tr class='muted'><td>" + fmtClock(x.t) + "</td><td><i>Logged out</i></td><td>" + teamsChipLv(log.name, x.t, x.back) + "</td><td class='num'" + (x.open ? ">" : " title='Back at " + fmtClock(x.back) + "'>") + fmtDur(Math.max(0, (x.back - x.t) / 1000)) + (x.open ? " (now)" : "") + "</td><td>" + actCell(log.name, x.t, x.back, !!x.open) + "</td></tr>" +
           actRow(log.name, x.t, x.back, !!x.open, zohoNestedHtml(zohoWin(log.name, x.t, x.open ? Infinity : x.back, i === ev.length - 1)));
       }
       // A brief change between refreshes: they left this status and came back at x.t, so the row is the stretch
@@ -983,7 +983,7 @@
       else lasted = fmtDur(Math.max(0, ((i === 0 ? (h.label ? h.start : Date.now()) : ev[i - 1].t) - x.t) / 1000));
       var recent = x.t >= cutoff && !isCallCycle(x), exit = x.t >= cutoff && isExit(x);
       var zs = zohoWin(log.name, x.t, live ? Infinity : until, i === ev.length - 1);
-      var tags = (recent ? "<span class='chip info'>Changes" + (x.hidden ? " ×2" : "") + "</span>" : "") + (exit ? " <span class='chip warn'>Left Avail</span>" : "") + zohoChipLv(zs);
+      var tags = (recent ? "<span class='chip info'>Changes" + (x.hidden ? " ×2" : "") + "</span>" : "") + (exit ? " <span class='chip warn'>Left Avail</span>" : "") + zohoChipLv(zs) + teamsChipLv(log.name, x.t, until);
       var hit = exitsMode ? exit : recent;
       return "<tr class='" + (hit ? "flag-warn" : "") + "'><td>" + fmtClock(x.t) + "</td><td>" + (i === 0 && newestIsNow ? "<b>" + esc(statusName(x.tl, x.tb)) + "</b>" : esc(statusName(x.tl, x.tb))) + "</td><td>" + tags + "</td><td class='num'>" + lasted + "</td><td>" + actCell(log.name, x.t, until, live) + "</td></tr>" +
         actRow(log.name, x.t, until, live, zohoNestedHtml(zs));
@@ -2222,6 +2222,16 @@
   // [[start, end]] ms for the scorer; a call still going runs to now.
   function teamsCalls(name) {
     return teamsFor(name, false).map(function (c) { return [c.start, c.end || Date.now()]; });
+  }
+  // Status changes today (2026-12-16): how much of a status (from..until ms) was spent on Teams calls, as a chip with the
+  // time and the share of the status, so a supervisor can see whether a Not Ready stretch was really a Teams call.
+  function teamsChipLv(name, from, until) {
+    var end = Math.min(until, Date.now()), sec = 0, n = 0;
+    if (!(end > from)) return "";
+    teamsCalls(name).forEach(function (c) { var o = Math.min(c[1], end) - Math.max(c[0], from); if (o > 0) { sec += o / 1000; n++; } });
+    if (sec < 30) return "";
+    var pct = Math.min(100, Math.round(100 * sec * 1000 / (end - from)));
+    return " <span class='chip teams' title='" + esc(fmtDur(sec) + " of this status (" + pct + "%) was on " + (n === 1 ? "a Teams call" : n + " Teams calls") + ". Teams call time counts as Ready when the status is Not Ready.") + "'>Teams " + esc(fmtDur(sec)) + " · " + pct + "%</span>";
   }
   function teamsTag(name) {
     return teamsFor(name, true).map(function (c) {
