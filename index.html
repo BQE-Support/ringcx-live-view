@@ -48,7 +48,8 @@
     --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.3);
     --rc-green: #4CC764; --rc-grey: #8B93A1; --rc-yellow: #F2C14E; --rc-red: #EF6B6B;
   }
-  /* Harvest (2026-10-27): a fall theme, the third choice on the Theme button. Warm cream and pumpkin, a leaf garland
+  /* Harvest (2026-10-27): a fall theme, the seasonal third choice on the Theme button. Off since 2026-12-16; to bring it
+     back next fall set CONFIG.SEASON_THEME to "harvest". Warm cream and pumpkin, a leaf garland
      along the top and a pumpkin with wheat in the corner. The RingCX state colors stay as they are. */
   :root[data-theme="harvest"] {
     --bg: #F7EFE2; --surface: #FFFAF2; --surface-alt: #F1E4CF; --border: #E2CFB2;
@@ -69,6 +70,29 @@
     content: ""; display: inline-block; vertical-align: -6px; margin-left: 10px; width: 36px; height: 30px;
     background-size: contain !important;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='80' viewBox='0 0 96 80'%3E%3Cg stroke='%23B5781A' stroke-width='2' fill='none'%3E%3Cpath d='M70 78 L62 18'/%3E%3Cpath d='M76 78 L80 14'/%3E%3Cpath d='M82 78 L92 22'/%3E%3C/g%3E%3Cg fill='%23D9A441'%3E%3Cellipse cx='62' cy='16' rx='3' ry='8'/%3E%3Cellipse cx='80' cy='12' rx='3' ry='8'/%3E%3Cellipse cx='92' cy='20' rx='3' ry='8'/%3E%3C/g%3E%3Cpath d='M38 34 q2-10 9-12' stroke='%235C7A2B' stroke-width='3' fill='none'/%3E%3Cellipse cx='38' cy='58' rx='30' ry='21' fill='%23D9622B'/%3E%3Cellipse cx='38' cy='58' rx='12' ry='21' fill='%23E8762F'/%3E%3Cpath d='M22 40 q-6 18 0 36 M54 40 q6 18 0 36' stroke='%23B8481F' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat;
+  }
+
+  /* Winter (2026-12-16): the seasonal third choice on the Theme button from December. Snow blue and pine, a snowflake
+     garland along the top and a snowman in the corner. The RingCX state colors stay as they are. */
+  :root[data-theme="winter"] {
+    --bg: #EDF2F7; --surface: #FBFDFF; --surface-alt: #E2EAF3; --border: #C9D6E4;
+    --ink: #15253B; --ink-2: #3D5472; --ink-3: #7088A4;
+    --accent: #2F6BAE; --accent-soft: #DCE9F7;
+    --good: #2F7D5A; --good-soft: #DFF1E7;
+    --warning: #A9741A; --warning-soft: #F8ECD2;
+    --critical: #B23A3A; --critical-soft: #F6DDDD;
+    --seg-main: #2F6BAE; --seg-premium: #2F7D7D; --seg-low: #6A4FA0;
+    --shadow: 0 1px 2px rgba(21,37,59,0.06), 0 6px 16px rgba(47,107,174,0.08);
+  }
+  :root[data-theme="winter"] body { padding-top: 26px; }
+  :root[data-theme="winter"] body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 26px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='26' viewBox='0 0 150 26'%3E%3Cpath d='M0 5 Q37 14 75 5 T150 5' fill='none' stroke='%238CA3BD' stroke-width='1.2'/%3E%3Cpath d='M18.0 13.0L19.2 6.1M18.7 8.9L17.6 6.9M18.7 8.9L20.4 7.4M18.0 13.0L24.6 10.6M21.9 11.6L23.1 9.6M21.9 11.6L24.1 12.3M18.0 13.0L23.4 17.5M21.2 15.7L23.5 15.7M21.2 15.7L21.6 17.9M18.0 13.0L16.8 19.9M17.3 17.1L18.4 19.1M17.3 17.1L15.6 18.6M18.0 13.0L11.4 15.4M14.1 14.4L12.9 16.4M14.1 14.4L11.9 13.7M18.0 13.0L12.6 8.5M14.8 10.3L12.5 10.3M14.8 10.3L14.4 8.1' stroke='%234F86C6' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3Cg transform='translate(52 11) rotate(25)'%3E%3Cpath d='M0-7 L0 7 M0-4 L-4-7 M0-4 L4-7 M0 0 L-5-3 M0 0 L5-3 M0 4 L-5 1 M0 4 L5 1' stroke='%232F6B4F' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3Ccircle cx='75' cy='9' r='2.6' fill='%23B23A3A'/%3E%3Ccircle cx='79.5' cy='11' r='2.2' fill='%23C9474A'/%3E%3Cpath d='M102.0 14.0L102.0 6.0M102.0 9.2L100.4 7.2M102.0 9.2L103.6 7.2M102.0 14.0L108.9 10.0M106.2 11.6L107.0 9.2M106.2 11.6L108.7 12.0M102.0 14.0L108.9 18.0M106.2 16.4L108.7 16.0M106.2 16.4L107.0 18.8M102.0 14.0L102.0 22.0M102.0 18.8L103.6 20.8M102.0 18.8L100.4 20.8M102.0 14.0L95.1 18.0M97.8 16.4L97.0 18.8M97.8 16.4L95.3 16.0M102.0 14.0L95.1 10.0M97.8 11.6L95.3 12.0M97.8 11.6L97.0 9.2' stroke='%238FB6E3' stroke-width='1.3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='132' cy='10' r='2' fill='%23A9C6E8'/%3E%3Ccircle cx='141' cy='15' r='1.4' fill='%23A9C6E8'/%3E%3C/svg%3E") repeat-x;
+  }
+  :root[data-theme="winter"] h1::after {
+    content: ""; display: inline-block; vertical-align: -6px; margin-left: 10px; width: 36px; height: 30px;
+    background-size: contain !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='88' viewBox='0 -8 98 88'%3E%3Cpath d='M78 8 L64 44 L92 44Z M78 26 L60 70 L96 70Z' fill='%232F6B4F'/%3E%3Crect x='75' y='70' width='6' height='9' fill='%237A5230'/%3E%3Cpath d='M70 30 q8 3 16 0 M66 52 q12 4 24 0' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='34' cy='60' r='19' fill='%23FFFFFF' stroke='%239DB4CC' stroke-width='2'/%3E%3Ccircle cx='34' cy='30' r='13' fill='%23FFFFFF' stroke='%239DB4CC' stroke-width='2'/%3E%3Crect x='22' y='4' width='24' height='4' rx='1' fill='%231F2F45'/%3E%3Crect x='26' y='-6' width='16' height='12' fill='%231F2F45'/%3E%3Cpath d='M21 40 q13 6 26 0 l0 5 q-13 6-26 0Z' fill='%23B23A3A'/%3E%3Cpath d='M40 44 l2 13 l5-1 l-2-12Z' fill='%23B23A3A'/%3E%3Ccircle cx='29' cy='27' r='1.6' fill='%231F2F45'/%3E%3Ccircle cx='39' cy='27' r='1.6' fill='%231F2F45'/%3E%3Cpath d='M34 31 l10 2.5 l-10 1.5Z' fill='%23E8762F'/%3E%3Ccircle cx='34' cy='55' r='1.8' fill='%231F2F45'/%3E%3Ccircle cx='34' cy='64' r='1.8' fill='%231F2F45'/%3E%3C/svg%3E") no-repeat;
   }
 
   * { box-sizing: border-box; }
@@ -504,7 +528,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.23<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.24<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -654,8 +678,11 @@
     // Scorecard (2026-10-30)
     ES2_FULL: 0.06, ES2_ZERO: 0.15,                   // ES rate: full 5 at or below, 0 at or above
     TPH_MIN_LOGIN_SEC: 7200,                          // Tickets/hr: under 2 logged-in hours = not judged
-    ROLLBACK_IDS: ["3299715"],
-    HARVEST_IDS: ["3299715"],    // who gets the Harvest theme on the Theme button (trial, 2026-10-27)   // who sees "Roll back" beside the version (the rollback function checks too)
+    ROLLBACK_IDS: ["3299715"],   // who sees "Roll back" beside the version (the rollback function checks too)
+    // Seasonal theme, the third choice on the Theme button (2026-12-16). "winter" now; "harvest" is the fall theme, saved
+    // for next October. null turns the seasonal choice off. SEASON_IDS = who gets it (Harvest trial began 2026-10-27).
+    SEASON_THEME: "winter",
+    SEASON_IDS: ["3299715"],
     L2_LOGINS_MANAGERS_ONLY: ["Adnan Bakshi", "Daniel Suyo", "Joel Cazares", "Paulina Leal", "Salvador Rojas"]   // 2026-10-15; Peter counts as L1
   };
   var IS_LOCAL_DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port === "8765";
@@ -719,18 +746,19 @@
   // Remembered per supervisor (by RingCX agent ID) on each browser, so a shared PC keeps everyone's choice (2026-10-15).
   var ui = load(UI_KEY) || {};
   function themeViewerId() { try { return session ? myAgentId() : null; } catch (x) { return null; } }
-  function harvestOk() { var id = themeViewerId(); return !!id && CONFIG.HARVEST_IDS.indexOf(String(id)) >= 0; }
+  var SEASONAL = ["harvest", "winter"];
+  function seasonOk() { var id = themeViewerId(); return !!CONFIG.SEASON_THEME && !!id && CONFIG.SEASON_IDS.indexOf(String(id)) >= 0; }
   function applyTheme() {
     var id = themeViewerId(), t = (id && ui.themes && ui.themes[id]) || ui.theme;
-    if (t === "harvest" && !harvestOk()) t = null;   // a shared browser's saved Harvest doesn't carry to others
+    if (SEASONAL.indexOf(t) >= 0) t = seasonOk() ? CONFIG.SEASON_THEME : null;   // a saved seasonal choice follows the season; a shared browser's doesn't carry to others
     if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
   }
   applyTheme();
   $("themeBtn").addEventListener("click", function () {
     var cur = document.documentElement.getAttribute("data-theme") ||
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var t = { light: "dark", dark: harvestOk() ? "harvest" : "light", harvest: "light" }[cur] || "light", id = themeViewerId();   // light -> dark (-> harvest)
-    if (t !== "harvest") ui.theme = t;   // also the default for this browser before anyone signs in (never Harvest)
+    var t = cur === "light" ? "dark" : cur === "dark" && seasonOk() ? CONFIG.SEASON_THEME : "light", id = themeViewerId();   // light -> dark (-> seasonal)
+    if (SEASONAL.indexOf(t) < 0) ui.theme = t;   // also the default for this browser before anyone signs in (never seasonal)
     if (id) { ui.themes = ui.themes || {}; ui.themes[id] = t; }
     document.documentElement.setAttribute("data-theme", t);
     save(UI_KEY, ui);
