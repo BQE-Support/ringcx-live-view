@@ -79,7 +79,16 @@
     ".bqh-menu{position:absolute;z-index:99999;background:#F2F2F2;border:1px solid #CCC;box-shadow:2px 2px 6px rgba(0,0,0,.25);padding:2px 0;font:12px 'Segoe UI',Tahoma,Arial,sans-serif}",
     ".bqh-menu div{padding:4px 28px 4px 24px;cursor:default}",
     ".bqh-menu div:hover{background:#91C9F7}",
-    ".bqh-menu hr{border:0;border-top:1px solid #D7D7D7;margin:2px 4px}"
+    ".bqh-menu hr{border:0;border-top:1px solid #D7D7D7;margin:2px 4px}",
+    ".bq-wiz{width:300px;padding:0;cursor:default;user-select:none}",
+    ".bq-wiz div{padding:0}",
+    ".bq-wiz div:hover{background:transparent}",
+    ".bq-wiz .hd{padding:5px 10px;background:#E6E6E6;border-bottom:1px solid #CCC;font-weight:600}",
+    ".bq-wiz .sc{max-height:320px;overflow-y:auto}",
+    ".bq-wiz .it{display:flex;justify-content:space-between;gap:10px;padding:4px 10px;pointer-events:none}",
+    ".bq-wiz .it:hover{background:transparent}",
+    ".bq-wiz .it b{font-weight:400}",
+    ".bq-wiz .it span{color:#6B6B6B;text-align:right}"
   ].join("\n");
 
   // ---------------- ribbon ----------------
@@ -100,7 +109,7 @@
   }
   // Working ribbon buttons: [action, label, left, top, width, height] in each ribbon picture's own pixels.
   var ACTS = {
-    help: [["contents", "Contents", 213, 35, 62, 88]],
+    help: [["contents", "Contents", 213, 35, 62, 88], ["wizards", "Wizards", 384, 35, 74, 90]],
     timeexp: [["stc", "Simple Time Card", 220, 35, 56, 90]],
     timeentry: [["new", "New", 258, 35, 38, 70], ["refresh", "Refresh", 296, 35, 46, 70], ["filters", "Filters", 343, 36, 70, 22], ["delete", "Delete", 343, 66, 72, 22],
       ["sendto", "Send To", 343, 96, 94, 22], ["submit", "Submit", 440, 35, 50, 70], ["approve", "Approve", 490, 35, 56, 70], ["select", "Select", 547, 36, 82, 22],
@@ -120,13 +129,44 @@
       var k = a.getAttribute("data-bq-act");
       if (k === "contents") openHelp();
       else if (k === "stc") openStc();
+      else if (k === "wizards") wizards(a);
       else if (k === "helpstc") openHelp("Simple_Time_Card_Overview.htm");
       else if (window.BQ_STC) window.BQ_STC.act(k, a);
       else openStc(function () { if (k !== "new" && k !== "close") window.BQ_STC.act(k, a); });
     });
     load("toc.js", drawRibbon);
   }
-  function hideRibbon() { if (bar) { bar.remove(); bar = null; } if (win) win.close(); if (window.BQ_STC) window.BQ_STC.close(); }
+  // Help > Wizards: a list of famous wizards to scroll through (nothing in it is clickable).
+  var WIZARDS = [["Gandalf", "The Lord of the Rings"], ["Saruman", "The Lord of the Rings"], ["Radagast the Brown", "The Hobbit"], ["Merlin", "King Arthur legends"],
+    ["Morgan le Fay", "King Arthur legends"], ["Nimue, the Lady of the Lake", "King Arthur legends"], ["Harry Potter", "Harry Potter"], ["Hermione Granger", "Harry Potter"],
+    ["Albus Dumbledore", "Harry Potter"], ["Severus Snape", "Harry Potter"], ["Minerva McGonagall", "Harry Potter"], ["Ron Weasley", "Harry Potter"],
+    ["Lord Voldemort", "Harry Potter"], ["Newt Scamander", "Fantastic Beasts"], ["Rincewind", "Discworld"], ["Granny Weatherwax", "Discworld"],
+    ["Ged (Sparrowhawk)", "A Wizard of Earthsea"], ["Elminster", "Forgotten Realms"], ["Raistlin Majere", "Dragonlance"], ["Allanon", "The Sword of Shannara"],
+    ["Belgarath", "The Belgariad"], ["Polgara", "The Belgariad"], ["Pug", "The Riftwar Saga"], ["Quentin Coldwater", "The Magicians"],
+    ["Jonathan Strange", "Jonathan Strange & Mr Norrell"], ["Mr Norrell", "Jonathan Strange & Mr Norrell"], ["Howl", "Howl's Moving Castle"], ["Chrestomanci", "The Chronicles of Chrestomanci"],
+    ["Harry Dresden", "The Dresden Files"], ["Doctor Strange", "Marvel comics"], ["Wanda Maximoff", "Marvel comics"], ["Zatanna", "DC comics"],
+    ["Shazam (the wizard)", "DC comics"], ["Prospero", "The Tempest"], ["The Wizard of Oz", "The Wonderful Wizard of Oz"], ["Glinda the Good", "The Wonderful Wizard of Oz"],
+    ["Mickey Mouse, the Sorcerer's Apprentice", "Fantasia"], ["Yen Sid", "Fantasia"], ["Madam Mim", "The Sword in the Stone"], ["Jafar", "Aladdin"],
+    ["Tim the Enchanter", "Monty Python and the Holy Grail"], ["Rasputin", "Anastasia"], ["Gargamel", "The Smurfs"], ["Papa Smurf", "The Smurfs"],
+    ["Skeletor", "Masters of the Universe"], ["Väinämöinen", "the Kalevala"], ["Baba Yaga", "Slavic folklore"],
+    ["Koschei the Deathless", "Slavic folklore"], ["Circe", "The Odyssey"], ["Medea", "Greek myth"], ["Hermes Trismegistus", "Hermetic tradition"],
+    ["Odin", "Norse myth"], ["Gwydion", "the Mabinogion"], ["Taliesin", "Welsh legend"], ["Doctor Faustus", "German legend"],
+    ["Maugris", "Charlemagne legends"], ["Atlantes", "Orlando Furioso"], ["Zeddicus Zu'l Zorander", "The Sword of Truth"], ["Kvothe", "The Kingkiller Chronicle"],
+    ["Moiraine Damodred", "The Wheel of Time"], ["Rand al'Thor", "The Wheel of Time"], ["Thulsa Doom", "Conan the Barbarian"], ["The Witch-king of Angmar", "The Lord of the Rings"],
+    ["Mordenkainen", "Dungeons & Dragons"], ["Nicolas Flamel", "history and legend"], ["John Dee", "history and legend"],
+    ["Shang Tsung", "Mortal Kombat"], ["Vivi Ornitier", "Final Fantasy IX"], ["Willow Ufgood", "Willow"],
+    ["Fizban the Fabulous", "Dragonlance"], ["Magnus Bane", "The Mortal Instruments"], ["Sabrina Spellman", "Sabrina the Teenage Witch"], ["Uncle Arthur", "Bewitched"]];
+  function wizards(btn) {
+    var old = document.querySelector(".bq-wiz"); if (old) { old.remove(); return; }
+    var list = WIZARDS.slice()
+      .sort(function (a, b) { return a[0].localeCompare(b[0]); });
+    var m = el("div", "bqh-menu bq-wiz", '<div class="hd">Famous Wizards</div><div class="sc">' + list.map(function (w) {
+      return '<div class="it"><b>' + esc(w[0]) + "</b><span>" + esc(w[1]) + "</span></div>"; }).join("") + "</div>");
+    document.body.appendChild(m);
+    var r = btn.getBoundingClientRect(); m.style.left = r.left + scrollX + "px"; m.style.top = r.bottom + scrollY + 1 + "px";
+    setTimeout(function () { document.addEventListener("mousedown", function off(ev) { if (!m.contains(ev.target) && !ev.target.closest('[data-bq-act="wizards"]')) { m.remove(); document.removeEventListener("mousedown", off); } }); }, 0);
+  }
+  function hideRibbon() { var wz = document.querySelector(".bq-wiz"); if (wz) wz.remove(); if (bar) { bar.remove(); bar = null; } if (win) win.close(); if (window.BQ_STC) window.BQ_STC.close(); }
   function openStc(then) {
     load("stc.js", function () {
       window.BQ_STC_open({ base: BASE, el: el, esc: esc, css: function (t) { var st = el("style"); st.textContent = t; document.head.appendChild(st); },
