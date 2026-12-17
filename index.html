@@ -195,6 +195,10 @@
   :root[data-theme="matrix"] body, :root[data-theme="matrix"] button, :root[data-theme="matrix"] input, :root[data-theme="matrix"] select { font-family: var(--sans) !important; }
   :root[data-theme="matrix"] h1 { font-family: var(--sans) !important; color: #00FF66; text-shadow: 0 0 8px rgba(0,255,102,0.7); }
   #matrixRain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.38; }
+  /* Bright highlight colors (Matrix, DOS, Crescent & Lantern) get dark text on highlight-colored buttons and your own viewer badge. */
+  :root[data-theme="matrix"] .avatar.me, :root[data-theme="matrix"] .btn.primary, :root[data-theme="matrix"] .primary-btn,
+  :root[data-theme="dos"] .avatar.me, :root[data-theme="dos"] .btn.primary, :root[data-theme="dos"] .primary-btn,
+  :root[data-theme="lantern"] .avatar.me, :root[data-theme="lantern"] .btn.primary, :root[data-theme="lantern"] .primary-btn { color: #00140A; font-weight: 700; }
   .theme-editor { min-width: 240px; padding: 10px 12px; }
   .theme-editor h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
   .theme-editor label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-2); margin: 5px 0; }
@@ -636,7 +640,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.28<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.29<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
