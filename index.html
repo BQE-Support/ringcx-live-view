@@ -95,6 +95,24 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='88' viewBox='0 -8 98 88'%3E%3Cpath d='M78 8 L64 44 L92 44Z M78 26 L60 70 L96 70Z' fill='%232F6B4F'/%3E%3Crect x='75' y='70' width='6' height='9' fill='%237A5230'/%3E%3Cpath d='M70 30 q8 3 16 0 M66 52 q12 4 24 0' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='34' cy='60' r='19' fill='%23FFFFFF' stroke='%239DB4CC' stroke-width='2'/%3E%3Ccircle cx='34' cy='30' r='13' fill='%23FFFFFF' stroke='%239DB4CC' stroke-width='2'/%3E%3Crect x='22' y='4' width='24' height='4' rx='1' fill='%231F2F45'/%3E%3Crect x='26' y='-6' width='16' height='12' fill='%231F2F45'/%3E%3Cpath d='M21 40 q13 6 26 0 l0 5 q-13 6-26 0Z' fill='%23B23A3A'/%3E%3Cpath d='M40 44 l2 13 l5-1 l-2-12Z' fill='%23B23A3A'/%3E%3Ccircle cx='29' cy='27' r='1.6' fill='%231F2F45'/%3E%3Ccircle cx='39' cy='27' r='1.6' fill='%231F2F45'/%3E%3Cpath d='M34 31 l10 2.5 l-10 1.5Z' fill='%23E8762F'/%3E%3Ccircle cx='34' cy='55' r='1.8' fill='%231F2F45'/%3E%3Ccircle cx='34' cy='64' r='1.8' fill='%231F2F45'/%3E%3C/svg%3E") no-repeat;
   }
 
+  /* Midnight Plum (2026-12-17): a dark purple theme, open to everyone all year from the Theme menu. The RingCX state colors stay as they are. */
+:root[data-theme="plum"] {
+    --bg: #150F1F; --surface: #1F1730; --surface-alt: #2A2041; --border: #3B2E58;
+    --ink: #EFE9FA; --ink-2: #C4B8DE; --ink-3: #8E80AD;
+    --accent: #B794F6; --accent-soft: #34264F;
+    --good: #5CC79A; --good-soft: #15302A;
+    --warning: #F7CF73; --warning-soft: #45334A;
+    --critical: #EE7B7B; --critical-soft: #3E1F2A;
+    --seg-main: #B794F6; --seg-premium: #5FC2C2; --seg-low: #E58FC9;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 6px 20px rgba(0,0,0,0.35);
+    --rc-green: #4CC764; --rc-grey: #8B93A1; --rc-yellow: #F2C14E; --rc-red: #EF6B6B;
+  }
+  .theme-menu { position: fixed; z-index: 2000; min-width: 190px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); padding: 4px; }
+  .theme-menu button { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; text-align: left; padding: 6px 10px; border-radius: 7px; cursor: pointer; }
+  .theme-menu button:hover { background: var(--surface-alt); }
+  .theme-menu button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .theme-menu .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex: none; }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; }
   .wrap { max-width: 1700px; margin: 0 auto; padding: 12px 16px 24px; }
@@ -367,7 +385,7 @@
           <button id="reportBtn" class="btn" title="This week vs last week: team numbers and agent score summaries, ready to copy">Report</button>
           <button id="snapshotBtn" class="btn" title="Download the main numbers as a time-stamped spreadsheet (CSV)">Snapshot</button>
           <button id="heatmapBtn" class="btn" title="Day by hour call and ticket volume, with staffing coverage" hidden>Heatmap</button>
-          <button id="themeBtn" class="btn" title="Switch theme">Theme</button>
+          <button id="themeBtn" class="btn" title="Pick a color theme">Theme</button>
           <span id="viewerTag" class="snapshot-tag" hidden></span>
           <button id="signoutBtn" class="btn">Sign out</button>
         </div>
@@ -528,7 +546,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.25<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.26<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -755,14 +773,38 @@
     if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
   }
   applyTheme();
+  // Theme menu (2026-12-17): the Theme button opens a pick list (light, dark, Midnight Plum, and the season's theme).
+  var THEME_LIST = [["light", "Light", "#F5F6F9", "#3454D1"], ["dark", "Dark", "#0C1220", "#7C93F5"],
+    ["plum", "Midnight Plum", "#150F1F", "#B794F6"]];
+  var SEASON_SWATCH = { winter: ["Winter", "#E2EAF3", "#2F6BAE"], harvest: ["Harvest", "#F1E4CF", "#C2561A"] };
+  function themeNow() { return document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  function themeMenu(btn, items, cur, pick) {
+    var old = document.querySelector(".theme-menu"); if (old) { old.remove(); return; }
+    var m = document.createElement("div"); m.className = "theme-menu"; m.setAttribute("role", "menu");
+    m.innerHTML = items.map(function (it) {
+      return '<button type="button" role="menuitemradio" aria-checked="' + (it[0] === cur) + '" data-t="' + it[0] + '"><span class="sw" style="background:linear-gradient(135deg,' + it[2] + ' 50%,' + it[3] + ' 50%)"></span>' + it[1] + '</button>';
+    }).join("");
+    document.body.appendChild(m);
+    var r = btn.getBoundingClientRect();
+    m.style.top = (r.bottom + 4) + "px"; m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + "px";
+    function close(ev) {
+      if (ev && ev.type === "keydown" && ev.key !== "Escape") return;
+      if (ev && ev.type === "mousedown" && (m.contains(ev.target) || ev.target === btn)) return;
+      m.remove(); document.removeEventListener("mousedown", close, true); document.removeEventListener("keydown", close, true);
+    }
+    document.addEventListener("mousedown", close, true); document.addEventListener("keydown", close, true);
+    m.addEventListener("click", function (ev) { var b = ev.target.closest("button[data-t]"); if (!b) return; pick(b.getAttribute("data-t")); close(); });
+  }
   $("themeBtn").addEventListener("click", function () {
-    var cur = document.documentElement.getAttribute("data-theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    var t = cur === "light" ? "dark" : cur === "dark" && seasonOk() ? CONFIG.SEASON_THEME : "light", id = themeViewerId();   // light -> dark (-> seasonal)
-    if (SEASONAL.indexOf(t) < 0) ui.theme = t;   // also the default for this browser before anyone signs in (never seasonal)
-    if (id) { ui.themes = ui.themes || {}; ui.themes[id] = t; }
-    document.documentElement.setAttribute("data-theme", t);
-    save(UI_KEY, ui);
+    var items = THEME_LIST.slice(), s = CONFIG.SEASON_THEME;
+    if (seasonOk() && SEASON_SWATCH[s]) items.push([s].concat(SEASON_SWATCH[s]));
+    themeMenu(this, items, themeNow(), function (t) {
+      var id = themeViewerId();
+      if (SEASONAL.indexOf(t) < 0) ui.theme = t;   // also the default for this browser before anyone signs in (never seasonal)
+      if (id) { ui.themes = ui.themes || {}; ui.themes[id] = t; }
+      document.documentElement.setAttribute("data-theme", t);
+      save(UI_KEY, ui);
+    });
   });
 
   // ---------------- auth ----------------
