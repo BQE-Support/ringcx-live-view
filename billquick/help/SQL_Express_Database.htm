@@ -1,0 +1,270 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+
+<meta http-equiv="Content-Language" content="en-US">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>SQL Express Database</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+<script type="text/javascript" language="JavaScript1.2" src="ehlpdhtm.js"></script>
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { text-align:right;
+tab-stops:.25in .5in .6in .9in 1.2in 1.5in 1.8in 2.1in 2.4in 2.7in 3.0in 3.3in 3.6in 3.9in 4.2in 4.5in 4.8in 5.1in 5.4in 5.7in 6.0in 6.3in 6.6in 6.9in 7.2in;
+margin-top:0px;
+margin-bottom:0px; }
+span.hcp2 { font-style:italic; }
+ul.hcp3 { list-style:disc; }
+p.hcp4 { margin-top:0px;
+margin-bottom:0px; }
+p.hcp5 { margin-top:0px;
+margin-bottom:0px;
+margin-left:40px; }
+li.hcp6 { margin-top:6px; }
+h2.hcp7 { margin-left:0px; }
+li.hcp8 { background-color:Transparent; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="System_Requirements.htm">Start-Up</a> &gt; <a href="Installation_Overview.htm">Installation</a> &gt; <a href="SQL_Database.htm">SQL Database</a> &gt; SQL Express Database</p>
+
+
+
+<h1 style="margin-left: 0px;"><a name="MiniTOCBookMark1"></a>SQL Express Database</h1>
+<p class="hcp1">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+		 id="RelatedTopics2" style="margin-top: 0px; margin-bottom: 0px; 
+		 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick Company File Options;BillQuick_Company_File_Options.htm$$**$$BillQuick Editions Overview;BillQuick_Editions_Overview.htm$$**$$SQL Database;SQL_Database.htm$$**$$SQL Server Database;SQL_Server_Database.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Users\Naira\Desktop\BillQuick2020\SQL_Express_Database.htm" 
+  />
+<param name="_ID" value="RelatedTopics2"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics2"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="BillQuick Company File Options;BillQuick_Company_File_Options.htm">
+  <param name="Item2" value="BillQuick Editions Overview;BillQuick_Editions_Overview.htm">
+  <param name="Item3" value="SQL Database;SQL_Database.htm">
+  <param name="Item4" value="SQL Server Database;SQL_Server_Database.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;"><span class="hcp2">Microsoft SQL Express</span> is the freely 
+ downloadable and distributable version of Microsoft SQL relational database 
+ management system. It offers a database solution specifically targeted 
+ for embedded and smaller-scale programs. Unlike its predecessor, MSDE, 
+ there is no concurrent workload governor, which limits performance if 
+ the database engine receives more work than is typical of a small number 
+ of users. It does, however, have a number of technical restrictions, which 
+ make it undesirable for large-scale deployments, including:</p>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">&#160;</p>
+<ul class="hcp3">
+	<li><p class="hcp4">Maximum database 
+	 size of 4 GB (compared with 2 GB for MSDE). The 4 GB limit is per 
+	 database (log files excluded) and can be extended in some scenarios 
+	 through the use of multiple interconnected databases.</p></li>
+	<li><p class="hcp4">Hardware utilization 
+	 limits:</p></li>
+	<li style="list-style: none; display: inline;"><ul class="hcp3">
+		<li><p class="hcp4">Single physical 
+		 CPU, multiple cores</p></li>
+		<li><p class="hcp4">1 GB RAM (runs 
+		 on any size RAM system but uses only 1 GB)</p></li>
+	</ul></li>
+	<li><p class="hcp4">Absence of SQL 
+	 Server Agent Service</p></li>
+</ul>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">&#160;</p>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">Although 
+ its predecessor MSDE was virtually devoid of basic GUI management tools, 
+ SQL Express includes several GUI tools for database management. Among 
+ these tools are:</p>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">&#160;</p>
+<p class="hcp5">·&#160;SQL 
+ Server Management Studio Express</p>
+<p class="hcp5">·&#160;SQL 
+ Server Configuration Manager</p>
+<p class="hcp5">·&#160;SQL 
+ Server Surface Area Configuration tool</p>
+<p class="hcp5">·&#160;SQL 
+ Server Business Intelligence Development Studio</p>
+<p class="hcp4">&#160;</p>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">A 
+ relatively late addition to the SQL Express product line is a reduced 
+ functionality version of SQL Server Reporting Services but features such 
+ as Analysis Services, Integration Services and Notification Services are 
+ only available in the Standard and higher editions.</p>
+<p class="hcp4">&#160;</p>
+<p class="normal-(web)" style="margin-top: 0px; margin-bottom: 0px;"><img src="image/info.jpg" alt="image\Info.jpg" width="24" height="23" border="0"> 
+ BQE Software offers professional consulting services to help our new and 
+ existing customers install, implement and deploy our products in a cost-effective 
+ and professional manner. Our Consulting Service is designed with a 'single 
+ point of contact' model that allows our customers to work with a dedicated 
+ <span class="hcp2">BillQuick Consultant</span> throughout 
+ the consulting process.</p>
+<p class="hcp4">&#160;</p>
+<p align="left">This&#160;topic&#160;covers&#160;the&#160;following:&#160;<a class="dropspot" href="javascript:TextPopup(this)" id="MTHotSpot3400" ><span class="MTText" style="display: none;" >Show</span><span class="MTText" >Hide</span></a></p>
+<script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+TextPopupInit('MTHotSpot3400', 'MTPOPUP3400');
+//]]></script>
+<div align="left" class="droptext" id="MTPOPUP3400" >
+ <ul style="text-align:left; "  >
+  <li class="hcp6"><a href="#MiniTOCBookMark2" >System 
+ Requirements for SQL Express</a>
+</li>
+  <li class="hcp6"><a href="#MiniTOCBookMark3" >Installation</a>
+</li>
+ </ul>
+</div>
+<p class="hcp4">&#160;</p>
+<h2 class="hcp7"><a name="MiniTOCBookMark2"></a><a name="System_Requirements" id="System_Requirements"></a>System 
+ Requirements for SQL Express</h2>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px; font-weight: bold;"><a class="dropspot" href="javascript:TextPopup(this)" id="a1">Software 
+ Requirements</a></p>
+<div class="droptext" id="POPUP444650971" style="display: none;">
+	<ul class="hcp3">
+		<li class="hcp8"><p class="hcp4">Microsoft 
+		 .NET Framework 2.0</p></li>
+		<li class="hcp8"><p class="hcp4">SQL 
+		 Server Setup requires Microsoft Data Access Components (MDAC) 2.8 SP1 or later. <span class="hcp2">You 
+		 can download MDAC 2.8 SP1 from Microsoft 
+		 website</span>.</p></li>
+		<li class="hcp8"><p class="hcp4">Microsoft 
+		 Internet Explorer&#160;6.0 SP1 or later (prerequisite for .NET 
+		 Framework)</p></li>
+	</ul>
+	<p>&#160;</p>
+</div>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px; font-weight: bold;">&#160;</p>
+<p class="Normal_(Web)" style="font-weight: bold; margin-top: 0px; margin-bottom: 0px;"><a class="dropspot" href="javascript:TextPopup(this)" id="a2">Hardware 
+ Requirements</a></p>
+<div class="droptext" id="POPUP444668120" style="display: none;">
+	<ul class="hcp3">
+		<li class="hcp8"><p class="Normal_(Web)" 
+														 style="margin-top: 0px; 
+														 margin-bottom: 0px;">1 
+		 GB RAM (2 GB or higher recommended)</p></li>
+		<li class="hcp8"><p class="Normal_(Web)" 
+														 style="margin-top: 0px; 
+														 margin-bottom: 0px;">1 
+		 GB free hard disk space</p></li>
+		<li class="hcp8"><p class="Normal_(Web)" 
+														 style="margin-top: 0px; 
+														 margin-bottom: 0px;">Pentium 4 Compatible or higher processor (2&#160;GHz 
+		 or higher)</p></li>
+	</ul>
+	<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">&#160;</p>
+	<p>&#160;</p>
+</div>
+<p class="Normal_(Web)" style="margin-top: 0px; margin-bottom: 0px;">&#160;</p>
+<p class="Normal_(Web)" style="font-weight: bold; margin-top: 0px; margin-bottom: 0px;"><a class="dropspot" href="javascript:TextPopup(this)" id="a3">Operating 
+ System Requirements</a></p>
+<div class="droptext" id="POPUP444665350" style="display: none;">
+	<ul class="hcp3">
+		<li><p class="hcp4">Windows Server 
+		 2003</p></li>
+		<li><p class="hcp4">Windows Small 
+		 Business Server&#160;2003</p></li>
+		<li><p class="hcp4">Windows&#160;XP/Windows&#160;Vista/Windows 
+		 7</p></li>
+	</ul>
+	<p>&#160;</p>
+</div>
+<p class="Normal_(Web)" style="font-weight: bold; margin-top: 0px; margin-bottom: 0px;">&#160;</p>
+<h2 class="hcp7"><a name="MiniTOCBookMark3"></a><span class="GroupLabel"><a name="Installation" 
+															 id="Installation"></a>Installation</span></h2>
+<p class="hcp4">SQL Express runs as a service 
+ on the machine where it is installed. It only needs to be installed once 
+ as the service can host multiple databases from different programs.</p>
+<p class="hcp4">&#160;</p>
+<p class="hcp4">You can create a new SQL 
+ Express database in BillQuick from the <a href="filemenu.htm"><font color="#0000FF">File</font></a> 
+ tab, New Company. You must enter the Server Name, User ID (system administrator), 
+ Password and Database Name. For details on SQL Server Express installations, 
+ please read these guides:</p>
+<p class="hcp4">&#160;</p>
+<p class="hcp4"><a href="https://www.bqe.com/media/PDF/BQ/2021/BillQuick-SQL-Server-2012-Express-Installation-Guide.pdf" 
+													 target="_blank">BillQuick-SQL-Server-2012-Express-Installation-Guide</a></p>
+<p class="hcp4"><a href="https://www.bqe.com/media/PDF/BQ/2021/BillQuick-SQL-Server-2014-Express-Installation-Guide.pdf" 
+													 target="_blank">BillQuick-SQL-Server-2014-Express-Installation-Guide</a></p>
+<p>&#160;</p>
+<p class="hcp4"><img src="image/help.jpg" alt="image\help.jpg" width="23" height="24" border="0"> You 
+ can also get BillQuick professionals to install BillQuick for you. Please 
+ check our <a href="BillQuick_Services.htm"><font color="#0000FF">Deployment 
+ Services</font></a> for more information.</p>
+<p class="hcp4">&#160;</p>
+<p class="hcp1">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+		 id="RelatedTopics1" style="margin-top: 0px; margin-bottom: 0px; 
+		 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick Company File Options;BillQuick_Company_File_Options.htm$$**$$BillQuick Editions Overview;BillQuick_Editions_Overview.htm$$**$$SQL Database;SQL_Database.htm$$**$$SQL Server Database;SQL_Server_Database.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Users\Naira\Desktop\BillQuick2020\SQL_Express_Database.htm" 
+  />
+<param name="_ID" value="RelatedTopics1"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics1"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="BillQuick Company File Options;BillQuick_Company_File_Options.htm">
+  <param name="Item2" value="BillQuick Editions Overview;BillQuick_Editions_Overview.htm">
+  <param name="Item3" value="SQL Database;SQL_Database.htm">
+  <param name="Item4" value="SQL Server Database;SQL_Server_Database.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+
+
+<script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+	if( typeof( TextPopupInit ) != 'function' ) TextPopupInit = new Function();
+	TextPopupInit('a1','POPUP444650971');
+	TextPopupInit('a2','POPUP444668120');
+	TextPopupInit('a3','POPUP444665350');
+//]]></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+﻿BODY {
+      background-color:#ffffff;
+      font-family:Verdana;
+      font-size:10pt;
+}
+h1 {
+    font-family:Verdana;
+    text-transform:uppercase;
+    font-size:10pt;
+    border-bottom-style:Solid;
+    border-bottom-width:1px;
+    margin-top:0pt;
+    margin-bottom:12pt;
+    font-weight:bold;
+    margin-left:0px;
+    color:#0077ef;
+    x-next-type:p;
+}
+H2 {
+    font-weight:bold;
+    font-family:Verdana;
+    font-size:10pt;
+    margin-top:0pt;
+    margin-bottom:12pt;
+    color:#0077ef;
+    x-next-type:p;
+}
+H3 {
+    font-weight:bold;
+    x-next-type:P;
+    font-size:10pt;
+}
+H4 {
+    font-weight:bold;
+    font-size:12.0pt;
+}
+H5 {
+    font-weight:bold;
+    font-size:10.0pt;
+}
+H6 {
+    font-weight:bold;
+    font-size:8.0pt;
+}
+p {
+   margin-top:0pt;
+   font-family:Verdana;
+   font-size:10pt;
+   margin-left:0px;
+   margin-bottom:0pt;
+}
+A.expandspot {
+              color:#008000;
+              cursor:hand;
+              font-style:italic;
+              font-family:Verdana;
+              font-size:10pt;
+              font-weight:bold;
+              text-decoration:none;
+}
+SPAN.expandtext {
+                 font-style:italic;
+                 font-weight:normal;
+                 font-family:Verdana;
+                 font-size:10pt;
+                 color:#000000;
+}
+A.dropspot {
+            cursor:hand;
+            color:#008000;
+            font-style:italic;
+            font-family:Verdana;
+            font-size:10pt;
+            font-weight:bold;
+            text-decoration:none;
+}
+A.glossterm {
+             color:#800000;
+             cursor:hand;
+             font-style:italic;
+             font-family:Verdana;
+             font-size:10pt;
+             text-decoration:none;
+}
+SPAN.glosstext {
+                font-style:italic;
+                font-weight:normal;
+                color:#0000ff;
+                font-family:Verdana;
+                font-size:10pt;
+}
+OL {
+    margin-top:0px;
+    margin-bottom:0px;
+    font-family:Verdana;
+    font-size:10pt;
+}
+UL {
+    margin-top:0px;
+    margin-bottom:0px;
+    font-family:Verdana;
+    font-size:10pt;
+}
+p.breadcrumbs {
+               font-size:10pt;
+               font-family:Verdana;
+}
+A.breadcrumbs {
+               font-family:Verdana;
+               font-size:10pt;
+}
+A:active {
+          font-family:Verdana;
+          font-size:10pt;
+          color:#008000;
+          text-decoration:underline;
+}
+A:hover {
+         font-family:Verdana;
+         font-size:10pt;
+}
+A:link {
+        color:#0000ff;
+        font-family:Verdana;
+        font-size:10pt;
+        text-decoration:underline;
+}
+A:visited {
+           color:#ff0000;
+           font-family:Verdana;
+           font-size:10pt;
+           text-decoration:underline;
+}
+A.popupspot {
+             font-family:Verdana;
+             font-size:10pt;
+}
+span.GroupLabel {
+                 font-weight:bold;
+                 color:#0077ef;
+}
+span.Label {
+            font-weight:bold;
+            color:#000000;
+}
+span.Emphasis {
+               font-style:italic;
+}
+span.Bold {
+           font-weight:bold;
+}
+span.Note {
+           font-weight:bold;
+           color:#ff0000;
+}
+table.AlternateBlueWithHeader {
+                               x-border-spacing:0px;
+                               x-row-pat-1:1;
+                               x-row-pat-1-name:t1Row;
+                               x-row-pat-count:2;
+                               x-row-pat-2:1;
+                               x-row-pat-2-name:t2Row;
+                               x-1st-row:1;
+                               x-1st-row-name:t1st;
+                               border-left-style:Solid;
+                               border-left-width:0px;
+                               border-left-color:#bc000a;
+}
+table.AlternateBlueWithHeader td {
+                                  padding-left:10px;
+                                  padding-right:10px;
+                                  padding-top:0px;
+                                  padding-bottom:0px;
+}
+table.AlternateBlueWithHeader tr.t1Row td {
+                                           border-bottom-style:Solid;
+                                           border-bottom-width:1px;
+                                           border-bottom-color:#bc000a;
+}
+table.AlternateBlueWithHeader tr.t2Row td {
+                                           border-bottom-style:Solid;
+                                           border-bottom-width:1px;
+                                           border-bottom-color:#bc000a;
+                                           background-color:#ffa5a5;
+}
+table.AlternateBlueWithHeader tr.t1st td {
+                                          background-color:#bc000a;
+                                          color:#ffffff;
+}
+table.Table td {
+                padding-left:10px;
+                padding-right:10px;
+                padding-top:0px;
+                padding-bottom:0px;
+}
+table.Table tr.t1Row td {
+                         font-family:Verdana;
+                         font-size:10pt;
+                         border-bottom-style:Solid;
+                         border-bottom-width:1px;
+                         border-bottom-color:238eff;
+}
+table.Table tr.t2Row td {
+                         font-family:Verdana;
+                         font-size:10pt;
+                         background-color:Transparent;
+                         border-bottom-style:Solid;
+                         border-bottom-width:1px;
+                         border-bottom-color:238eff;
+}
+table.Table tr.t1st td {
+                        font-family:Verdana;
+                        font-size:10pt;
+                        font-weight:bold;
+                        text-align:Center;
+                        background-color:#238eff;
+}
+table.Table {
+             x-border-spacing:0px;
+             x-row-pat-1:1;
+             x-row-pat-1-name:t1Row;
+             x-row-pat-count:2;
+             x-row-pat-2:1;
+             x-row-pat-2-name:t2Row;
+             x-1st-row:1;
+             x-1st-row-name:t1st;
+             border-right-style:Solid;
+             border-right-width:0px;
+             border-right-color:#bc000a;
+}
+rh-list.BasicNumber {
+                     x-lvl-2-type:lower-alpha;
+                     x-lvl-2-format:<x>&c;
+                     x-lvl-2-margin:20px;
+                     x-lvl-2-p-tag:P;
+                     x-lvl-3-type:lower-roman;
+                     x-lvl-3-format:<x>&c;
+                     x-lvl-3-margin:40px;
+                     x-lvl-3-p-tag:P;
+                     x-lvl-4-type:decimal;
+                     x-lvl-4-format:&o<x>&c;
+                     x-lvl-4-margin:60px;
+                     x-lvl-4-p-tag:P;
+                     x-lvl-5-format:&o<x>&c;
+                     x-lvl-5-margin:80px;
+                     x-lvl-5-p-tag:P;
+                     x-lvl-6-type:lower-roman;
+                     x-lvl-6-format:&o<x>&c;
+                     x-lvl-6-margin:100px;
+                     x-lvl-6-p-tag:P;
+                     x-lvl-7-margin:120px;
+                     x-lvl-7-p-tag:P;
+                     x-lvl-8-type:lower-alpha;
+                     x-lvl-8-margin:140px;
+                     x-lvl-9-type:lower-roman;
+                     x-lvl-9-margin:160px;
+                     x-lvl-1-pfx-class:rls-1-BasicNumber;
+                     x-lvl-1-format:<x>.;
+                     x-level-count:9;
+                     x-lvl-1-p-class:List;
+                     x-lvl-1-p-tag:p;
+}
+span.rls-1-BasicNumber {
+                        font-size:10pt;
+                        font-family:Verdana;
+}
+p.List {
+        text-indent:-18pt;
+        margin-left:54pt;
+        list-style:rh-list;
+        x-list-class:rl-p-List;
+        x-list-level:1;
+}
+rh-list.Bullet {
+                x-lvl-2-type:lower-alpha;
+                x-lvl-2-format:<x>&c;
+                x-lvl-2-margin:20px;
+                x-lvl-2-p-tag:P;
+                x-lvl-3-type:lower-roman;
+                x-lvl-3-format:<x>&c;
+                x-lvl-3-margin:40px;
+                x-lvl-3-p-tag:P;
+                x-lvl-4-type:decimal;
+                x-lvl-4-format:&o<x>&c;
+                x-lvl-4-margin:60px;
+                x-lvl-4-p-tag:P;
+                x-lvl-5-format:&o<x>&c;
+                x-lvl-5-margin:80px;
+                x-lvl-5-p-tag:P;
+                x-lvl-6-type:lower-roman;
+                x-lvl-6-format:&o<x>&c;
+                x-lvl-6-margin:100px;
+                x-lvl-6-p-tag:P;
+                x-lvl-7-margin:120px;
+                x-lvl-7-p-tag:P;
+                x-lvl-8-type:lower-alpha;
+                x-lvl-8-margin:140px;
+                x-lvl-9-type:lower-roman;
+                x-lvl-9-margin:160px;
+                x-lvl-1-pfx-class:rls-1-BasicNumber;
+                x-lvl-1-type:disc;
+                x-level-count:9;
+                x-lvl-1-format:<x>;
+                x-lvl-1-p-class:List;
+                x-lvl-1-p-tag:p;
+}
+li.Number {
+           list-style:decimal;
+           margin-bottom:12pt;
+}
+li.Bullet {
+           list-style:disc;
+           margin-bottom:12pt;
+}
+rh-list.rl-p-List {
+                   x-level-count:1;
+                   x-lvl-1-format:<x>;
+                   x-lvl-1-type:disc;
+}

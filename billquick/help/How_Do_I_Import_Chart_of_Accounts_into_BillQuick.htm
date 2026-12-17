@@ -1,0 +1,84 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>How Do I Import Chart of Accounts into BillQuick</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { mso-fareast-font-family:Times New Roman;
+mso-ansi-language:EN-US;
+font-size:10pt;
+font-family:Verdana, sans-serif; }
+ol.hcp2 { list-style:decimal; }
+li.hcp3 { font-size:10pt;
+font-family:Verdana, sans-serif; }
+p.hcp4 { mso-fareast-font-family:Times New Roman;
+mso-ansi-language:EN-US;
+font-family:Verdana, sans-serif;
+margin-left:40px; }
+img.hcp5 { border:none; }
+li.hcp6 { font-family:Verdana, sans-serif; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="Database_Maintenance.htm">Utilities</a> &gt; <a href="Import_Export.htm">Import-Export</a> &gt; <a href="How_Do_I_Exchange_Data.htm">How Do I</a> &gt; Import Chart of Accounts into BillQuick</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>How Do I Import Chart of Accounts into BillQuick?</h1>
+<p class="hcp1">You can import 
+ a Chart of Accounts list from another accounting system into BillQuick 
+ using its Import-Export feature.</p>
+<p class="hcp1">&#160;</p>
+<ol class="hcp2">
+	<li class="hcp3"><p class="hcp1">Before 
+	 importing your accounts, you must first export the chart of accounts 
+	 from your accounting system as a .csv file (say Microsoft Excel sheet).</p></li>
+	<li class="hcp3"><p class="hcp1">Open 
+	 the spreadsheet and add a new column AccountTypeID in it; then manually 
+	 add the below ID numbers for them as required by the BillQuick database 
+	 for a successful import.</p></li>
+</ol>
+<p class="hcp1">&#160;</p>
+<p class="hcp4"><img src="image/account_type.png" alt="" border="0" class="hcp5"></p>
+<p class="hcp1">&#160;</p>
+<ol start="3" class="hcp2">
+	<li class="hcp6"><p class="hcp1">An 
+	 opening balance for the accounts is required in BillQuick. Hence, 
+	 you can <span lang="EN-AU" xml:lang="EN-AU">add a new column in your 
+	 .csv file called OpenBalance and fill it with the actual account balances. 
+	 Alternatively, you can set the OpenBalance value as 0 in the Import-Export 
+	 utility and after importing the accounts, edit that to actual values 
+	 in the <a href="Chart_Of_Accounts.htm">Chart of Accounts</a> screen.</span></p></li>
+	<li class="hcp3"><p class="hcp1"><span 
+	 lang="EN-AU" xml:lang="EN-AU">When your .csv file is ready to be imported, 
+	 go to BillQuick and open the <a href="ImportExport_Import.htm">Import-Export</a> 
+	 screen from the </span><span style="tab-stops: 0in list .5in left .6in .9in 1.2in 1.5in 1.8in 2.1in 2.4in 2.7in 3.0in 3.3in 3.6in 3.9in 4.2in 4.5in 4.8in 5.1in 5.4in 5.7in 6.0in 6.3in 6.6in 6.9in 7.2in;">File 
+	 tab, Utilities option</span><span lang="EN-AU" xml:lang="EN-AU">.</span></p></li>
+	<li class="hcp3"><p class="hcp1"><span 
+	 lang="EN-AU" xml:lang="EN-AU">On the Import tab, browse to and then 
+	 open your .csv file. Click Read to have BillQuick load and display 
+	 that data before the actual import.</span></p></li>
+</ol>
+<p class="hcp1">&#160;</p>
+<p class="hcp4"><img src="image/import_export_CoA.png" alt="" border="0" class="hcp5"></p>
+<p class="hcp1">&#160;</p>
+<ol start="6" class="hcp2">
+	<li class="hcp6"><p class="hcp1"><span 
+	 lang="EN-AU" xml:lang="EN-AU">Check the data mapping and adjust the 
+	 values as mentioned above. Click Import.</span></p></li>
+	<li class="hcp3"><p class="hcp1"><span 
+	 lang="EN-AU" xml:lang="EN-AU">As BillQuick also has its standard Chart 
+	 of Accounts list, when importing your own list, you might be prompted 
+	 to overwrite the BillQuick accounts. Click Yes.</span></p></li>
+	<li class="hcp3"><p class="hcp1"><span 
+	 lang="EN-AU" xml:lang="EN-AU">When the import process is complete, 
+	 check the accounts in the Chart of Accounts screen from the Accounting 
+	 tab and make any edits there.</span></p></li>
+</ol>
+</body>
+</html>

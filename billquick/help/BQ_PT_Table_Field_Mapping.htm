@@ -1,0 +1,1407 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+
+<meta name="search-keywords" content="Data Mapping, Peachtree Sync">
+<meta http-equiv="Content-Language" content="en-US">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>BillQuick-Sage 50 Table and Field Mapping</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+p.hcp2 { text-align:center; }
+font.hcp3 { font-weight:bold; }
+span.hcp4 { font-weight:normal; }
+p.hcp5 { font-weight:bold; }
+p.hcp6 { text-align:center;
+font-weight:bold; }
+-->
+</style>
+</head>
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="Understanding_Data_Integration.htm">Data Integration</a> &gt; <a href="BillQuick-Peachtree_Integration_Overview.htm">BillQuick-Sage 50 Integration</a> &gt; Table & Field Mapping</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1 style="margin-left: 0px;"><span style="font-size: 10.0pt; font-family: Verdana, sans-serif; mso-fareast-font-family: 'Times New Roman'; mso-fareast-theme-font: minor-fareast; mso-bidi-font-family: 'Times New Roman'; mso-ansi-language: EN-US; mso-fareast-language: EN-US; mso-bidi-language: AR-SA;">BillQuick-Sage 50 Table &amp; Field Mapping</span></h1>
+<p style="margin-top: 0; margin-bottom: 0; text-align: right; mso-add-space: auto; margin-left: 0px;"><!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" id="RelatedTopics" 
+                 border="0" style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; 
+                 margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick-Sage 50 Integration Overview;BillQuick-Peachtree_Integration_Overview.htm$$**$$BillQuick-Sage 50 Sync Settings Overview;BillQuick_Peachtree_Sync_Settings.htm$$**$$How Do I Integrate Data with Sage 50;How_Do_I_Integrate_Data_with_Peachtree.htm$$**$$Understanding Data Integration;Understanding_Data_Integration.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="C:\Users\Binish.Gulzar\Desktop\Help Files 2018\BillQuick2018Help\BQ_PT_Table_Field_Mapping.htm" 
+  />
+<param name="_ID" value="RelatedTopics"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11" id="RelatedTopics" type="application/x-oleobject"><param name="Command" value="Related Topics,MENU">
+<param name="Button" value="Text:See Also">
+<param name="Font" value="Arial,8,0,,">
+<param name="Item1" value="BillQuick-Sage 50 Integration Overview;BillQuick-Peachtree_Integration_Overview.htm">
+<param name="Item2" value="BillQuick-Sage 50 Sync Settings Overview;BillQuick_Peachtree_Sync_Settings.htm">
+<param name="Item3" value="How Do I Integrate Data with Sage 50;How_Do_I_Integrate_Data_with_Peachtree.htm">
+<param name="Item4" value="Understanding Data Integration;Understanding_Data_Integration.htm"></object> <!--Metadata type="DesignerControl" endspan--></p>
+<p class="hcp1">You can check out the table-to-table and field-to-field mappings for each data table in BillQuick and <a href="https://www.sage.com/en-us/products/sage-50-accounting">Sage 50</a>. Tables show dataflow in both directions, as well as transfers from BillQuick to Sage 50 (formerly Peachtree) and Sage 50 to BillQuick. <font style="font-style: italic;">Be sure to look for the arrows/symbols for the dataflow direction.</font> These tables help you understand what data transfers between the two programs and how it can be adjusted in different situations.</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p class="hcp2"><font class="hcp3">BillQuick Table Name</font></p>
+</td>
+<td>
+<p class="hcp2"><font class="hcp3">Dataflow</font></p>
+</td>
+<td>
+<p class="hcp2"><font class="hcp3">Sage 50 Table Name</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p class="hcp2">Activity Code</p>
+</td>
+<td>
+<p class="hcp2">&lt;--&gt;</p>
+</td>
+<td>
+<p>Inventory Item (Activity)</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p class="hcp2">Expense Code</p>
+</td>
+<td>
+<p class="hcp2"><span class="hcp4">&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inventory Item (Charge)</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p class="hcp2">Employee</p>
+</td>
+<td>
+<p class="hcp2"><span class="hcp4">&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Employee</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p class="hcp2">Vendor</p>
+</td>
+<td>
+<p class="hcp2"><span class="hcp4">&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Vendor</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p class="hcp2">Client</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Customer</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p class="hcp2">Project</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Job</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p class="hcp2">Time Entry</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Time Ticket</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p class="hcp2">Invoice</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Sales/Invoicing</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p class="hcp2">Payment</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Receipts</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p class="hcp2">Expenses</p>
+</td>
+<td>
+<p class="hcp2">&lt;--</p>
+</td>
+<td>
+<p>Expense Ticket</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p class="hcp2">Chart of Accounts</p>
+</td>
+<td>
+<p class="hcp2">&lt;--&gt;</p>
+</td>
+<td>
+<p>Chart of Accounts</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1"><font color="#3366FF" class="hcp3"><span class="GroupLabel">Field Mapping</span></font></p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Activity Codes</font></p>
+</td>
+<td>
+<p class="hcp5">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Activity Item</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Activity ID (Code + Sub)</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Item ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Description</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Description</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p style="margin-right: -11px;">Bill Rate</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Billing Rate #1</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Inactive</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inactive</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Link ID<font color="#FF0000">*</font></p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>List ID</p>
+</td>
+</tr>
+</table>
+<p class="hcp1"><span style="font-size: 8pt;"><font style="font-size: 8pt;" color="#FF0000" size="2">*</font>When transferring data from BillQuick to Sage 50, PTLinkID is auto generated in the BillQuick database</span>.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Expense Codes</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Charge Item</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Expense ID (Code + Sub)</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Item ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Description</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Description</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Cost</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Price Level 1</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Inactive</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inactive</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Employees</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Employees</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Employee ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Employee ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>First Name + MI + Last Name</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Name</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Title</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Type</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Street 1+Street 2</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Address</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>City</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>City</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>State</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>ST</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Zip</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Zip</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Country</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Country</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Phone</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Telephone 1</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Email</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Email</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Social Security</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Social Security #</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Hired</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Hired</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Released</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Terminated</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Bill Rate</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Bill Rate</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Inactive</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inactive</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Pay Period</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Frequency</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Vendors</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Vendors</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Vendor ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Vendor ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Company</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Name</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Street 1+Street 2</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Address</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>City</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>City</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>State</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>ST</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Zip</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Zip</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Country</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Country</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Phone</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Telephone 1</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Fax #</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Fax</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Email</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Email</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Tax ID #</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Tax ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Inactive</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inactive</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Contact/Name</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Contact</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Clients</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Customers</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Client ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Customer ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Name/First Name +Last Name</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Contact</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Company</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Name</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Street</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Address</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>City</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>City</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>State</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>State</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Zip</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Zip</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Country</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Country</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Tel</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Telephone 1</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Fax</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Fax</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Email</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Email</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Web</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Web Site</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Inactive</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inactive</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Projects</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Jobs</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Project ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Job ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Name</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Description</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Client</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Customer</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Manager</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Supervisor</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Start</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Start Date</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Due</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>End Date</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>% Complete</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>% Complete</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Inactive</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Inactive</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Time Entry</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p class="hcp5">Sage 50 <font class="hcp3">Time Tickets</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Employee</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Employee</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Project ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Job</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Date</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Ticket Date</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Activity</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Activity Item</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Bill Rate</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Billing Rate</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>B-Hours</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Duration/Unit Duration</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>B (Billable)</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Billable</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Description</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Ticket Description for Invoicing</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Expense Log</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p class="hcp5">Sage 50 <font class="hcp3">Expense Tickets</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Employee ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Employee ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Employee Name</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Employee Name</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Date</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Ticket Date</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Project ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Job</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Expense ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Charge Item</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Description</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Ticket Description for Invoicing</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>R (Reimbursable)</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Reimbursable to Employee</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Units</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Quantity</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Cost</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Unit Price</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>B (Billable)</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Billable</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Cost Amt/Charge Amt</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Billing Amount</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Invoices</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Sales/ Invoices</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Invoice #</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Invoice No.</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Date</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Date</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Client ID</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Customer ID</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Amount</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Amount/Invoice Total</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Balance</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Net Due</p>
+</td>
+</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+<col>
+<col>
+<col>
+<tr class="t1st">
+<td>
+<p><font class="hcp3">BillQuick Payment</font></p>
+</td>
+<td>
+<p class="hcp6">Dataflow</p>
+</td>
+<td>
+<p><font class="hcp3">Sage 50 Receipts</font></p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Invoice #</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Invoice</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Paid</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Amount Paid</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Date</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Date</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Net Bill</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Amount Due</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Memo</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Description</p>
+</td>
+</tr>
+<tr class="t1Row">
+<td>
+<p>Pay Method</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Payment Method</p>
+</td>
+</tr>
+<tr class="t2Row">
+<td>
+<p>Reference</p>
+</td>
+<td>
+<p class="hcp2"><span>&lt;--&gt;</span></p>
+</td>
+<td>
+<p>Reference</p>
+</td>
+</tr>
+</table>
+<p style="text-align: right; mso-add-space: auto; margin-left: 0px;"><!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+                 id="RelatedTopics1" style="margin-top: 0px; margin-bottom: 0px; 
+                 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick-Sage 50 Integration Overview;BillQuick-Peachtree_Integration_Overview.htm$$**$$BillQuick-Sage 50 Sync Settings Overview;BillQuick_Peachtree_Sync_Settings.htm$$**$$How Do I Integrate Data with Sage 50;How_Do_I_Integrate_Data_with_Peachtree.htm$$**$$Understanding Data Integration;Understanding_Data_Integration.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="C:\Users\Binish.Gulzar\Desktop\Help Files 2018\BillQuick2018Help\BQ_PT_Table_Field_Mapping.htm" 
+  />
+<param name="_ID" value="RelatedTopics1"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11" id="RelatedTopics1" type="application/x-oleobject"><param name="Command" value="Related Topics,MENU">
+<param name="Button" value="Text:See Also">
+<param name="Font" value="Arial,8,0,,">
+<param name="Item1" value="BillQuick-Sage 50 Integration Overview;BillQuick-Peachtree_Integration_Overview.htm">
+<param name="Item2" value="BillQuick-Sage 50 Sync Settings Overview;BillQuick_Peachtree_Sync_Settings.htm">
+<param name="Item3" value="How Do I Integrate Data with Sage 50;How_Do_I_Integrate_Data_with_Peachtree.htm">
+<param name="Item4" value="Understanding Data Integration;Understanding_Data_Integration.htm"></object> <!--Metadata type="DesignerControl" endspan--></p>
+</body>
+</html>

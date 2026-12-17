@@ -667,7 +667,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.30<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.31<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -1090,6 +1090,7 @@
     var a = data.agents.filter(function (x) { return String(x.agentId) === id; })[0];
     return a ? fullName(a) : "";
   }
+  window.bqViewerName = viewerName;   // the BillQuick theme's Simple Time Card fills in Employee with this
   function initialsOf(n) { return String(n || "").split(/\s+/).filter(Boolean).map(function (p) { return p[0]; }).slice(0, 2).join("").toUpperCase(); }
   function showViewer() {
     var hb = $("heatmapBtn"); if (hb) hb.hidden = (CONFIG.HEATMAP_IDS || []).indexOf(String(myAgentId() || "")) < 0;
@@ -4762,6 +4763,12 @@
   }
   boot();
 })();
+</script>
+<script>/* BillQuick theme: clickable ribbon tabs and the BillQuick Help window, loaded only once someone picks the theme */
+(function () { var r = document.documentElement, done = false;
+  function go() { if (done || r.getAttribute("data-theme") !== "billquick") return; done = true;
+    var s = document.createElement("script"); s.src = "" + "billquick/bq-theme.js?v=1"; document.body.appendChild(s); }
+  new MutationObserver(go).observe(r, { attributes: true, attributeFilter: ["data-theme"] }); go(); })();
 </script>
 </body>
 </html>

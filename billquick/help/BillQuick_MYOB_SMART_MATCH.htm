@@ -1,0 +1,146 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+
+<meta http-equiv="Content-Language" content="en-US">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>BillQuick-MYOB Smart Match</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { text-align:right;
+margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+p.hcp2 { margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+p.hcp3 { color:#3366ff;
+font-weight:bold;
+margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+p.hcp4 { font-weight:bold;
+margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+-->
+</style>
+</head>
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="Understanding_Data_Integration.htm">Data Integration</a> &gt; <a href="BillQuick-MYOB_Integration_Overview.htm">BillQuick-MYOB Integration</a> &gt; BillQuick-MYOB Smart Match</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<h1 style="margin-left: 0px;"><span style="font-size: 10.0pt; font-family: Verdana, sans-serif; mso-fareast-font-family: 'Times New Roman'; mso-fareast-theme-font: minor-fareast; mso-bidi-font-family: 'Times New Roman'; mso-ansi-language: EN-US; mso-fareast-language: EN-US; mso-bidi-language: AR-SA;">BillQuick-MYOB Smart Match</span></h1>
+<p class="hcp1"><!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" id="RelatedTopics" 
+                 border="0" style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; 
+                 margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm$$**$$BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm$$**$$BillQuick-MYOB Table and Field Mapping;BillQuick_MYOB_Table_Field_Mapping.htm$$**$$How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm$$**$$Understanding Data Integration;Understanding_Data_Integration.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="C:\Users\naira.MAIL3\Desktop\BillQuick 2013 Help\BillQuick_MYOB_SMART_MATCH.htm" 
+  />
+<param name="_ID" value="RelatedTopics"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>--><object classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11" id="RelatedTopics" type="application/x-oleobject"><param name="Command" value="Related Topics,MENU">
+<param name="Button" value="Text:See Also">
+<param name="Font" value="Arial,8,0,,">
+<param name="Item1" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm">
+<param name="Item2" value="BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm">
+<param name="Item3" value="BillQuick-MYOB Table and Field Mapping;BillQuick_MYOB_Table_Field_Mapping.htm">
+<param name="Item4" value="How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm">
+<param name="Item5" value="Understanding Data Integration;Understanding_Data_Integration.htm"></object> <!--Metadata type="DesignerControl" endspan--></p>
+<p class="hcp2"><span style="mso-fareast-font-family: 'Times New Roman'; mso-bidi-font-family: Arial; mso-ansi-language: EN-US; mso-fareast-language: EN-US; mso-bidi-language: AR-SA; mso-bidi-font-weight: bold;"></span></p>
+<p class="hcp2">&#160;</p>
+<p class="hcp2">BillQuick provides a separate BillQuick-MYOB Smart Match tool as an aid to data integration between BillQuick and <a href="https://www.myob.com/au" target="_blank">MYOB</a>. Smart Match is a screen that allows you to visually compare, link or unlink data between the two programs. It finds matching data (both active as well as inactive) and links them automatically. If it fails to find a match, you will be able to match data manually. Conversely, you can unlink the already-linked records. This unlinking, however, works only till the next time you run Smart Match.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp2"><img src="image/info.jpg" alt="image\Info.jpg" width="24" height="23" border="0"> The BillQuick and MYOB databases being matched for data integration are displayed at the bottom of the screen. If the integration incidentally takes place between BillQuick sample database and MYOB database, you are warned regarding the synchronization.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp2">The Smart Match screen consists of two tabs:</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp3"><span class="GroupLabel">Matched Tab</span></p>
+<p class="hcp2">&#160;</p>
+<p class="hcp2">You can view the matched or linked BillQuick and MYOB data in this gird. Depending upon the option selected in the Data field on the button panel, the relevant records will be displayed, such client, project, employee, and so on. Fields in the grid change according to the selection made there. BillQuick data is displayed on the left and MYOB data on the right. For example, if you select Clients in the Data field, you can view the client data already matched between the two programs. The grid will display the BillQuick Clients and the corresponding MYOB Customers. You have the option of selecting the matched records and then unlinking them.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp3"><span class="GroupLabel">Unmatched Tab</span></p>
+<p class="hcp2">&#160;</p>
+<p class="hcp2">You can view the unmatched or unlinked BillQuick and MYOB data on the Unmatched tab in two separate girds. Depending upon the option selected in the Data field on the button panel, the relevant records will be displayed, such as client, projects, employees, and so on. Fields in the grid change as per the selection made there. BillQuick data is displayed on the left and MYOB data on the right. For example, if you select Clients in the Data field, you can view the client data that is not matched with the MYOB client data. The grid will display the BillQuick Clients and MYOB Customers. You have the option of selecting the desired records and then linking them.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp3"><span class="GroupLabel">Smart Match Button Panel</span></p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">Help:</p>
+<p class="hcp2">Opens BillQuick Help in the BillQuick-MYOB Smart Match section.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">Auto Fit:</p>
+<p class="hcp2">BillQuick automatically adjusts the grid list so all columns fit in the grid window. Else, the grid list columns display at default widths. Regardless of the settings, you can adjust column width manually. By default, this option is on for grids.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">UnLink:</p>
+<p class="hcp2">This button is activated on the Matched tab only. Select the records in the gird and then click this to unlink the matched records between BillQuick and MYOB.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">Link:</p>
+<p class="hcp2">This button is activated on the Unmatched tab only. Select the records in the gird and then click this to link the unmatched records between BillQuick and MYOB.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">Data:</p>
+<p class="hcp2">Select the BillQuick module name from the drop-down list whose data is to be compared. For example, if you select Clients in the Data field, you can view the client data that can be matched between the two programs. The grid will display the BillQuick Clients and the MYOB Customers.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">Refresh: (F5)</p>
+<p class="hcp2">Refreshes the grid and retrieves the latest data from the database.</p>
+<p class="hcp2">&#160;</p>
+<p class="hcp4">Close: (Ctrl+F4)</p>
+<p class="hcp2">Closes the BillQuick-MYOB Smart Match screen.</p>
+<p class="hcp1"><!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+                 id="RelatedTopics1" style="margin-top: 0px; margin-bottom: 0px; 
+                 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm$$**$$BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm$$**$$BillQuick-MYOB Table and Field Mapping;BillQuick_MYOB_Table_Field_Mapping.htm$$**$$How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm$$**$$Understanding Data Integration;Understanding_Data_Integration.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="C:\Users\naira.MAIL3\Desktop\BillQuick 2013 Help\BillQuick_MYOB_SMART_MATCH.htm" 
+  />
+<param name="_ID" value="RelatedTopics1"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>--><object classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11" id="RelatedTopics1" type="application/x-oleobject"><param name="Command" value="Related Topics,MENU">
+<param name="Button" value="Text:See Also">
+<param name="Font" value="Arial,8,0,,">
+<param name="Item1" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm">
+<param name="Item2" value="BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm">
+<param name="Item3" value="BillQuick-MYOB Table and Field Mapping;BillQuick_MYOB_Table_Field_Mapping.htm">
+<param name="Item4" value="How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm">
+<param name="Item5" value="Understanding Data Integration;Understanding_Data_Integration.htm"></object> <!--Metadata type="DesignerControl" endspan--></p>
+
+
+<script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+	if( typeof( TextPopupInit ) != 'function' ) TextPopupInit = new Function();
+	TextPopupInit('a1','POPUP474358681');
+//]]></script>
+</body>
+</html>

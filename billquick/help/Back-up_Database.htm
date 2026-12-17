@@ -1,0 +1,244 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+
+<meta http-equiv="Content-Language" content="en-US">
+<meta name="search-keywords" content="Backing Up">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>Backup Database</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+li.hcp2 { font-family:Verdana, sans-serif;
+font-size:10pt; }
+span.hcp3 { font-style:italic; }
+p.hcp4 { color:#3366FF;
+font-weight:bold;
+margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="Database_Maintenance.htm">Utilities</a> &gt; <a href="Database_Maintenance.htm">Database Maintenance</a> &gt; Backup Database</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<h1 style="margin-left: 0px;"><span style="font-size: 10.0pt; font-family: Verdana, sans-serif; 
+									 mso-fareast-font-family: 'Times New Roman'; 
+									 mso-fareast-theme-font: minor-fareast; 
+									 mso-bidi-font-family: 'Times New Roman'; 
+									 mso-ansi-language: EN-US; mso-fareast-language: EN-US; 
+									 mso-bidi-language: AR-SA;">Backup 
+ Database</span></h1>
+<p style="margin-top: 0; margin-bottom: 0; text-align: right; margin-left: 0px;">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" id="RelatedTopics" 
+		 border="0" style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; 
+		 margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="Database Maintenance Overview;Database_Maintenance.htm$$**$$How Do I Back Up Access Database;How_to_backup_database.htm$$**$$How Do I Back Up SQL Database;How_Do_I_Back_Up_SQL_Database.htm$$**$$Optimize Database;Optimize_Database_Submenu.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Data\Work\Legacy Products Doc\Documents\Help Files\BillQuick2020\Back-up_Database.htm" 
+  />
+<param name="_ID" value="RelatedTopics"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="Database Maintenance Overview;Database_Maintenance.htm">
+  <param name="Item2" value="How Do I Back Up Access Database;How_to_backup_database.htm">
+  <param name="Item3" value="How Do I Back Up SQL Database;How_Do_I_Back_Up_SQL_Database.htm">
+  <param name="Item4" value="Optimize Database;Optimize_Database_Submenu.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">Backup 
+ is an exact copy of your company file. This provides an alternate and 
+ complete database if your computer fails, hard disk crashes or you accidentally 
+ erase information from the working database. You should back up your data 
+ at the end of each session or day. It is highly recommended that you back 
+ up your database regularly and store multiple backup files on tape or 
+ a zip disk.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1"><img src="image/info.jpg" alt="image\Info.jpg" width="24" height="23" border="0"> 
+ BillQuick handles backup for a Microsoft Access and an SQL Server database.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">BillQuick 
+ provides the Backup Database tool and enables you to schedule automated 
+ backup reminders in <a href="Global_Settings_User_Interface_Panel.htm" 
+						 style="font-family: Verdana, sans-serif; font-size: 10pt;"><font 
+	 color="#0000FF">Global Settings</font></a>. How often you should backup 
+ your company database depends on the volume of data entered each day. 
+ The more data you enter, the longer it will take (and the higher the cost) 
+ to re-enter lost data. If you use the Standard Database Engine, we recommend 
+ that you run the <a href="Optimize_Database_Submenu.htm">Repair and Compact 
+ Database</a> tool. It checks for database structural integrity errors 
+ and other problems. If any are found, BillQuick tries to fix them.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">The backup 
+ feature of BillQuick makes copies of three files. When the copies are 
+ made, they will replace all existing backup files.</p>
+<p class="hcp1">&#160;</p>
+<ol style="font-family: Verdana, sans-serif; font-size: 10pt;">
+	<li class="hcp2"><p class="hcp1"><span class="hcp3">BillQuick 
+	 database</span>: All of your un-archived BillQuick data is stored 
+	 in one file. The name of the file is shown in the BillQuick window. 
+	 The file name has an extension of .mdb.&#146;</p></li>
+	<li class="hcp2"><p class="hcp1"><span class="hcp3">Archive 
+	 file</span>: When data is archived from BillQuick, it is moved to 
+	 another file. The archive file, if it exists, has an extension .ar.</p></li>
+	<li class="hcp2"><p class="hcp1"><span class="hcp3">Password 
+	 file</span>: Your BillQuick database password is stored in a .pwd file.</p></li>
+</ol>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">Names 
+ for backup files are similar to the names for your company files. BillQuick 
+ appends the date and a sequential code based on the time of day. This 
+ code prevents overwriting a good backup file with a corrupt one. In addition, 
+ BillQuick changes the file extension to .bbk.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">Let's 
+ assume you have named your BillQuick file myfile.mdb. When you create 
+ a backup, three files listed above are copied and named:</p>
+<p class="hcp1">&#160;</p>
+<ul style="list-style: disc;">
+	<li class="Bullet"><p class="hcp1">myfile2021050303053613.bbk</p></li>
+	<li class="Bullet"><p class="hcp1">myfile2021050303053613.ar.bbk</p></li>
+	<li class="Bullet"><p class="hcp1">myfile2021050303053613.pwd.bbk</p></li>
+</ul>
+<p class="hcp1">The location 
+ of your backup files is determined by settings in the <a href="Global_Settings_Folders_Tab.htm">Global 
+ Settings</a> screen.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1"><img src="image/warning.jpg" alt="" style="border: none;" border="0"> 
+ Prior to running this tool, all the BillQuick users need to log out from 
+ the shared database.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp4"><a class="dropspot" href="javascript:TextPopup(this)" id="a2">Recommended 
+ Backup Routine</a></p>
+<div class="droptext" id="POPUP463392312" style="display: none;">
+	<p class="hcp1">If 
+	 you back up locally and your hard disk has more than one drive, back 
+	 up onto a different drive from the one where you keep your working 
+	 data. If you have only one hard disk drive, back up onto a removable 
+	 medium such as 3.5-inch diskette, zip disk, CD-ROM or tape. Remember 
+	 that an important purpose for backing up data is to protect against 
+	 a hard disk failure.</p>
+	<p class="hcp1">&#160;</p>
+	<ul style="font-family: Verdana, sans-serif; font-size: 10pt;">
+		<li class="hcp2"><p class="hcp1">Each 
+		 day, back up onto removable media to keep in the office (If you're 
+		 using 3.5-inch disks that need to be formatted prior to backup, 
+		 do not choose Quick Format. Instead, choose Full Format).</p></li>
+		<li class="hcp2"><p class="hcp1">The 
+		 first time you do a daily backup, we suggest that you make several 
+		 sets of backup disks and label the sets as BillQuick Backup Monday, 
+		 BillQuick Backup Tuesday and so on.</p></li>
+		<li class="hcp2"><p class="hcp1">At 
+		 least once a month, make a backup copy to keep off your premises. 
+		 For your monthly backups, you might want to alternate between 
+		 two sets of disks. If your database gets corrupted, you'll want 
+		 to have a reliable record of your data to fall back on.</p></li>
+		<li class="hcp2"><p class="hcp1">At 
+		 the end of your fiscal year, make a copy of your database to keep 
+		 off-premises.</p></li>
+	</ul>
+</div>
+<p class="hcp1">&#160;</p>
+<p class="hcp4"><a class="dropspot" href="javascript:TextPopup(this)" id="a3">SQL 
+ Express or SQL Server Database</a></p>
+<div class="droptext" id="POPUP463409963" style="display: none;">
+	<p class="hcp1">The 
+	 built-in Backup and Restore database options in BillQuick work only 
+	 with the Standard Database Engine. If you have a SQL Express or SQL 
+	 Server database, then you need to use an external utility program. 
+	 It is more efficient to use the built-in backup functions of those 
+	 data servers for complete or differential backups. Microsoft offers 
+	 backup/restore utility programs for their SQL Express and SQL Server 
+	 products. Check the features of the latest offerings from Microsoft 
+	 to see if the utilities are built-in or add-on modules. In addition, 
+	 third-party vendors offer a variety of backup/restore utilities. Be 
+	 sure the tool can back up automatically and that the restore process 
+	 is simple and easy.</p>
+	<p class="hcp1">&#160;</p>
+	<p class="hcp1">Please 
+	 follow the steps in <font color="#0000FF"><a href="https://bqekb.zendesk.com/hc/en-us/articles/360004575152" 
+													 target="_blank">How 
+	 to Back Up a Database</a></font>. The steps defined there guide you 
+	 on how to take a full backup of your SQL database.</p>
+</div>
+<p style="margin-top: 0px; margin-bottom: 0px; text-align: right; margin-left: 0px;">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+		 id="RelatedTopics1" style="margin-top: 0px; margin-bottom: 0px; 
+		 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="Database Maintenance Overview;Database_Maintenance.htm$$**$$How Do I Back Up Access Database;How_to_backup_database.htm$$**$$How Do I Back Up SQL Database;How_Do_I_Back_Up_SQL_Database.htm$$**$$Optimize Database;Optimize_Database_Submenu.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Data\Work\Legacy Products Doc\Documents\Help Files\BillQuick2020\Back-up_Database.htm" 
+  />
+<param name="_ID" value="RelatedTopics1"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics1"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="Database Maintenance Overview;Database_Maintenance.htm">
+  <param name="Item2" value="How Do I Back Up Access Database;How_to_backup_database.htm">
+  <param name="Item3" value="How Do I Back Up SQL Database;How_Do_I_Back_Up_SQL_Database.htm">
+  <param name="Item4" value="Optimize Database;Optimize_Database_Submenu.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+
+
+<script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+	if( typeof( TextPopupInit ) != 'function' ) TextPopupInit = new Function();
+	TextPopupInit('a2','POPUP463392312');
+	TextPopupInit('a3','POPUP463409963');
+//]]></script>
+</body>
+</html>

@@ -1,0 +1,953 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+
+<meta name="search-keywords" content="Data Mapping">
+<meta http-equiv="Content-Language" content="en-US">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>BillQuick-MYOB Table and Field Mapping</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { margin-top:0px;
+margin-bottom:0px;
+margin-left:0px; }
+p.hcp2 { text-align:center;
+font-weight:bold; }
+p.hcp3 { text-align:center; }
+span.hcp4 { font-weight:bold;
+text-align:center; }
+font.hcp5 { font-weight:bold; }
+span.hcp6 { color:#ff0000; }
+p.hcp7 { margin-top:0px;
+margin-bottom:0px;
+font-weight:bold;
+color:#ff0000;
+margin-left:0px; }
+span.hcp8 { mso-bidi-language:AR-SA;
+font-weight:normal;
+color:#000000; }
+p.hcp9 { margin-top:0px;
+margin-bottom:0px;
+mso-bidi-language:AR-SA;
+margin-left:0px; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="Understanding_Data_Integration.htm">Data Integration</a> &gt; <a href="BillQuick-MYOB_Integration_Overview.htm">BillQuick-MYOB Integration</a> &gt; Table & Field Mapping</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+<h1>BillQuick-MYOB Table &amp; Field Mapping</h1>
+<p style="text-align: right; margin-top: 0px; margin-bottom: 0px; margin-left: 0px;">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" id="RelatedTopics" 
+		 border="0" style="margin-top: 0px; margin-bottom: 0px; margin-left: 0px; 
+		 margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm$$**$$BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm$$**$$How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm$$**$$Understanding Data Integration;Understanding_Data_Integration.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Data\Work\Legacy Products Doc\Documents\Help Files\BillQuick2020\BillQuick_MYOB_Table_Field_Mapping.htm" 
+  />
+<param name="_ID" value="RelatedTopics"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm">
+  <param name="Item2" value="BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm">
+  <param name="Item3" value="How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm">
+  <param name="Item4" value="Understanding Data Integration;Understanding_Data_Integration.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+<p class="hcp1">You can 
+ check out the table-to-table and field-to-field mappings for BillQuick 
+ and <a href="https://www.myob.com/au" target="_blank">MYOB</a> data. Tables 
+ show dataflow in both directions, as well as transfers from BillQuick 
+ to MYOB and MYOB to BillQuick. <font style="font-style: italic;">Be sure 
+ to look for the arrows/ symbols for the dataflow direction.</font> These 
+ tables help you understand what data transfers between the two programs 
+ and how it can be adjusted in different situations.</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Table</p></td>
+		<td><p class="hcp2">Dataflow</p></td>
+		<td><p class="hcp2">MYOB Table</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p class="hcp3">Activity Code</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Activity</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p class="hcp3">Expense Code</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Item-Bought</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p class="hcp3">Employee</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Card-Employee</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p class="hcp3">Vendor</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Card-Supplier</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p class="hcp3">Client</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Card-Customer</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p class="hcp3">Project</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Job</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p class="hcp3">Time Entry</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Activity Slips</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p class="hcp3">Invoice</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Invoice</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p class="hcp3">Payment</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Payment</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p class="hcp3">Purchase Orders</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Purchases</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p class="hcp3">Chart of Accounts</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Accounts</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 <span class="hcp4">Activity 
+		 Code</span></p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp2">MYOB Activity</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Activity ID (Code + Sub)</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Activity ID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Description</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Activity Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Bill Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Activity Rate</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Inactive</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Inactive Activity</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Billable</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Status</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Tax1 Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Rate</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Link ID<font color="#FF0000">*</font></p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>List ID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Memo</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Description</p></td>
+	</tr>
+</table>
+<p style="margin-top: 0px; margin-bottom: 0px; font-size: 8pt; margin-left: 0px;"><font 
+	 color="#FF0000">*</font>When transferring data from BillQuick to MYOB, 
+ MYOBLinkID is auto generated in the BillQuick database.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Expense Code</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Item Bought</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Expense ID (Code + Sub)</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Item Number</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Description</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Tax1</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Rate</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Inactive</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Inactive</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Memo</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Description</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Employee</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Employee</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Employee ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Card ID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>First Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>First Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Last Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Last Name</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Salutation</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Street 1 + Street 2</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Address</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>City</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>City</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>State</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>ST</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Zip</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Post Code</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Country</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Country</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Phone</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Phone#1</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Fax</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Fax</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Email</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Email</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Hired</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Start Date</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Released</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Termination Date</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Bill Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Employee Bill Rate</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Cost Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Cost Per Hour</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Status</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Active/Inactive</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Vendor</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Supplier<span class="hcp6">*</span></font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Vendor ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Card ID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Last Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Last Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>First Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>First Name</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Salutation</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Status</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Inactive/Active</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Company</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Street 1 + Street 2</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Address</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>City</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>City</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>State</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>State</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Zip</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Post Code</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Country</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Country</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Phone</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Phone#1</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Fax</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Fax</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Email</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Email</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Bill Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Supplier Billing Rate</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Cost Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Cost Per Hour</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Web</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Website</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Client</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Customer<span class="hcp6">*</span></font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Client ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Card ID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Salutation</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>First Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>First Name</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Last Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Last Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Company</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Name</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Street 1</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Address</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>City</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>City</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>State</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>State</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Zip</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Post Code</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Country</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Country</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Tel</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Phone#1</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Fax</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Fax</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Email</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Email</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Web</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Website</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Status</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Inactive/Active</p></td>
+	</tr>
+</table>
+<p class="hcp7">* <span class="hcp8">If we have vendor</span><span 
+	 style="mso-bidi-font-family: 'Humanst521 BT'; mso-bidi-language: AR-SA; 
+	 font-weight: normal; color: #000000;">’</span><span class="hcp8">s 
+ first name and last name specified and not the company, then the mapping 
+ is as follows:</span></p>
+<p class="hcp9">First name - First name</p>
+<p class="hcp9">Last name - Last name</p>
+<p class="hcp9">&#160;</p>
+<p class="hcp9">But if we give the company name but do not mention 
+ first name and last name of the vendor, then the mapping is as follows:</p>
+<p class="hcp9">Company - Name</p>
+<p class="hcp9">&#160;</p>
+<p class="hcp9">Designation gets set according to the fields transferred. 
+ Same is true for client also. <span style="mso-bidi-language: AR-SA;">Thus, 
+ depending on what information is given in BillQuick, the data transfer 
+ fills the fields in MYOB Card File accordingly.</span></p>
+<p class="hcp7">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Project</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Job</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Project ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Job Number</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Project Name</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Job Name</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Memo</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Description</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Manager</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Manager</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Start</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Start Date</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Due</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Finish Date</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>% Complete</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Percent Complete</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Client</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Linked Customer</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Contact</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Contact</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Status</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Active/Inactive</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Time Entry</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Activity Slips</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Employee ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Employee</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Project ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Job</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Date</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Date</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Activity ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Activity</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Hours</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Units</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Client</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Customer</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Bill Rate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Rate</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Memo</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Notes</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Billable</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Chargeable</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Amount</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Amount</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Invoice</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Invoice</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Invoice#</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Invoice#/ ID#</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Date</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Date</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Amount</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Charges</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Client Company</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Memo</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Service tax (tax1, 2, 3)</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Service Tax Amount</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Expense tax (tax1, 2, 3)</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Expense Tax Amount</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Discount</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Discount Amount</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>MST + MET</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Tax</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1"><img src="image/info.jpg" alt="image\Info.jpg" width="24" height="23" border="0"></p>
+<ul style="list-style: disc;">
+	<li><p class="hcp1">Invoices 
+	 are transferred from BillQuick to MYOB and vice versa without time 
+	 and expense details being transferred.</p></li>
+	<li><p class="hcp1">When 
+	 invoices are transferred from MYOB to BillQuick, they are received 
+	 as manual invoices.</p></li>
+	<li><p class="hcp1">If 
+	 a joint invoice is transferred from BillQuick to MYOB, it is transferred 
+	 as two invoices in MYOB (with the respective projects and amounts 
+	 specified).</p></li>
+</ul>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 Payment</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Payment</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Pay ID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>ID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Paid</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Amount Applied</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Date</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Date</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Net Bill</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Total Due</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Memo</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Memo</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Invoice</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Invoice No.</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 <span class="hcp4">Purchase 
+		 Orders</span></p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Purchases</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>PONumber</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>PurchaseNumber</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>PODate</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>PurchaseDate</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>POMemo</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Memo</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>VendorID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>SupplierID</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td colspan="3"><p style="font-style: italic;">For line items</p></td>
+		
+	</tr>
+	<tr class="t1Row">
+		<td><p>Description</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Description</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>From Sync Settings</p></td>
+		<td><p class="hcp3">--&gt;</p></td>
+		<td><p>AccountNumber</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Project ID</p></td>
+		<td><p class="hcp3">&lt;--</p></td>
+		<td><p>JobID</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>ShipToAddress</p></td>
+		<td><p class="hcp3">--&gt;</p></td>
+		<td><p>ShipToAddress</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>1</p></td>
+		<td><p class="hcp3">&lt;--</p></td>
+		<td><p>Units</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>Units x Rate</p></td>
+		<td><p class="hcp3">--&gt;</p></td>
+		<td><p>TaxInclusiveAmount</p></td>
+	</tr>
+</table>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">&#160;</p>
+<table class="Table" cellspacing="0px">
+	<col>
+	<col>
+	<col>
+	<tr class="t1st">
+		<td><p class="hcp2">BillQuick 
+		 <span class="hcp4">Chart of 
+		 Accounts</span></p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p class="hcp3"><font class="hcp5">MYOB</font> 
+		 <font class="hcp5">Accounts</font></p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>AccountName</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>AccountName</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>AccountType</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>AccountType</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>OpeningBalance</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Balance</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>AccountDesc</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>AccountDescription</p></td>
+	</tr>
+	<tr class="t2Row">
+		<td><p>AccountID</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>AccountID</p></td>
+	</tr>
+	<tr class="t1Row">
+		<td><p>Inactive</p></td>
+		<td><p class="hcp3">&lt;--&gt;</p></td>
+		<td><p>Inactive</p></td>
+	</tr>
+</table>
+<p style="text-align: right; margin-left: 0px;">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+		 id="RelatedTopics1" style="margin-top: 0px; margin-bottom: 0px; 
+		 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm$$**$$BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm$$**$$How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm$$**$$Understanding Data Integration;Understanding_Data_Integration.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Data\Work\Legacy Products Doc\Documents\Help Files\BillQuick2020\BillQuick_MYOB_Table_Field_Mapping.htm" 
+  />
+<param name="_ID" value="RelatedTopics1"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics1"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="BillQuick-MYOB Integration Overview;BillQuick-MYOB_Integration_Overview.htm">
+  <param name="Item2" value="BillQuick-MYOB Sync Settings Overview;BillQuick_MYOB_Sync_Settings.htm">
+  <param name="Item3" value="How Do I Integrate Data with MYOB;How_Do_I_Integrate_Data_with_MYOB.htm">
+  <param name="Item4" value="Understanding Data Integration;Understanding_Data_Integration.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+</body>
+</html>

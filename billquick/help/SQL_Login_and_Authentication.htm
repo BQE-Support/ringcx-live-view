@@ -1,0 +1,201 @@
+
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+
+
+<meta http-equiv="Content-Language" content="en-US">
+ <meta name="generator" content="Adobe RoboHelp 2015">
+<title>SQL Login and Authentication</title>
+<link rel="StyleSheet" href="StandardHelpFile.css" type="text/css">
+<style title="hcp" type="text/css">
+<!--
+p.hcp1 { margin-top:0px;
+margin-bottom:0px; }
+ul.hcp2 { list-style:disc; }
+li.hcp3 { font-weight:normal; }
+span.hcp4 { font-style:italic; }
+font.hcp5 { font-weight:bold; }
+-->
+</style>
+</head>
+
+<body>
+ <p style="text-align:right"> <a href="Welcome.htm">Home</a> &gt; <a href="System_Requirements.htm">Start-Up</a> &gt; <a href="Installation_Overview.htm">Installation</a> &gt; <a href="SQL_Database.htm">SQL Database</a> &gt; <a href="SQL_Server_Database.htm">SQL Server Database</a> &gt; Login and Authentication</p>
+<script type="text/javascript" src="ehlpdhtm.js" language="JavaScript1.2"></script>
+
+
+<h1 style="margin-left: 0px;">SQL Login and Authentication</h1>
+<p style="text-align: right; tab-stops: .25in .5in .6in .9in 1.2in 1.5in 1.8in 2.1in 2.4in 2.7in 3.0in 3.3in 3.6in 3.9in 4.2in 4.5in 4.8in 5.1in 5.4in 5.7in 6.0in 6.3in 6.6in 6.9in 7.2in; 
+	 font-weight: bold; margin-top: 0px; margin-bottom: 0px;">
+<!--Metadata type="DesignerControl" startspan
+<object classid="clsid:FF80F713-5DC6-11d0-A7B4-00AADC53E937" border="0" 
+		 id="RelatedTopics2" style="margin-top: 0px; margin-bottom: 0px; 
+		 margin-left: 0px; margin-right: 0px;" align="bottom">
+<param name="_Version" value="65536"  />
+<param name="_ExtentX" value="1508"  />
+<param name="_ExtentY" value="609"  />
+<param name="_StockProps" value="13"  />
+<param name="ForeColor" value="0"  />
+<param name="BackColor" value="15790320"  />
+<param name="UseButton" value="-1"  />
+<param name="UseText" value="0"  />
+<param name="ControlLabel" value="See Also"  />
+<param name="UseIcon" value="0"  />
+<param name="Items" value="BillQuick Login;Log_In.htm$$**$$SQL Database;SQL_Database.htm$$**$$SQL Express Database;SQL_Express_Database.htm$$**$$SQL Server Database;SQL_Server_Database.htm$$**$$" />
+<param name="Image" value=""  />
+<param name="FontInfo" value="Arial,8,0,,"  />
+<param name="_CURRENTFILEPATH" value="c:\Users\Naira\Desktop\BillQuick2020\SQL_Login_and_Authentication.htm" 
+  />
+<param name="_ID" value="RelatedTopics2"  />
+<param name="UseMenu" value="-1"  />
+<param name="Frame" value=""  />
+<param name="Window" value=""  />
+</object>-->
+<object
+  classid="clsid:ADB880A6-D8FF-11CF-9377-00AA003B7A11"
+  id="RelatedTopics2"  type="application/x-oleobject" >
+  <param name="Command" value="Related Topics,MENU">
+  <param name="Button" value="Text:See Also">
+  <param name="Font" value="Arial,8,0,,">
+  <param name="Item1" value="BillQuick Login;Log_In.htm">
+  <param name="Item2" value="SQL Database;SQL_Database.htm">
+  <param name="Item3" value="SQL Express Database;SQL_Express_Database.htm">
+  <param name="Item4" value="SQL Server Database;SQL_Server_Database.htm">
+</object>
+
+<!--Metadata type="DesignerControl" endspan-->
+ </p>
+<p style="margin-top: 0px; margin-bottom: 0px; font-weight: bold; color: #0077ef;"><span 
+	 class="GroupLabel">Log In</span></p>
+<p class="hcp1">Login IDs are the account 
+ identifiers that control access to any SQL Server system. SQL Server will 
+ not complete a connection unless it has first verified that the login 
+ ID you entered is valid. This verification of the login is called authentication. 
+ When BillQuick Enterprise creates or up-sizes the database on the SQL 
+ Server, two log-ins are created in the SQL Server:</p>
+<p class="hcp1">&#160;</p>
+<ul class="hcp2">
+	<li class="hcp3"><p class="hcp1">BillQuickSQL with password <span class="hcp4">admin</span></p></li>
+	<li class="hcp3"><p class="hcp1">BillQuickGuest 
+	 with password <span class="hcp4">Guest</span></p></li>
+</ul>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">The above login names are 
+ also assigned as BillQuick database users. The BillQuickGuest user has 
+ read-only access to the database and can access only the BillQuick settings 
+ table (BQS Table). This user has only a public database role. The BillQuickSQL 
+ user has a public and a db-owner database 
+ role. This user can perform all the operations on the database that it 
+ owns.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">When you open the BillQuick 
+ database on the SQL Server, you can log in as BillQuickSQL and use the 
+ default password 'admin'. If the password does not match or is incorrect, 
+ it gets the password from BQS Table by logging in as BillQuickGuest. If 
+ the stored password fails, you are prompted to enter the correct password. 
+ You can change the password of BillQuickSQL user in the BillQuick program 
+ from Global Settings (<span style="mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; 
+							 tab-stops: 0in list .5in left .6in .9in 1.2in 1.5in 1.8in 2.1in 2.4in 2.7in 3.0in 3.3in 3.6in 3.9in 4.2in 4.5in 4.8in 5.1in 5.4in 5.7in 6.0in 6.3in 6.6in 6.9in 7.2in; 
+							 mso-layout-grid-align: none;">File tab, Settings 
+ option</span>). You should also provide the system administrator name 
+ and password. It is very important that no one deletes or changes these 
+ two log-ins and their privileges. If deleted, the program will not be 
+ able to connect to the database.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">BillQuick allows you to 
+ connect to SQL Server via Windows Authentication (also called as Trusted 
+ Connection). Using this mode, client application establishes the connection 
+ to the SQL Server using the Windows Logon credentials (that is, Windows 
+ User and Password). The Windows Logon credentials are automatically passed 
+ to SQL Server for authentication. SQL Server allows any client application 
+ to connect to the server and database via two different modes:</p>
+<p class="hcp1">&#160;</p>
+<ul class="hcp2">
+	<li><p class="hcp1"><font class="hcp5"><a class="dropspot" href="javascript:TextPopup(this)" id="a1">SQL 
+	 Server Authentication Mode/Standard Security</a></font></p>
+	<div class="droptext" id="POPUP496786539" style="display: none;">
+		<p>A member of the sysadmin fixed 
+		 server role first specifies all the valid SQL Server login accounts 
+		 and passwords to SQL Server. These are not related to your Microsoft 
+		 Windows account or network account. You must supply both the SQL 
+		 Server login and password when you connect to SQL Server. You 
+		 are identified in SQL Server by your SQL Server login.</p>
+ </div></li>
+</ul>
+<p class="hcp1">&#160;</p>
+<ul class="hcp2">
+	<li><p class="hcp1"><font class="hcp5"><a class="dropspot" href="javascript:TextPopup(this)" id="a2">Windows 
+	 Authentication Mode/Trusted Connection</a></font></p>
+	<div class="droptext" id="POPUP496786775" style="display: none;">
+		<p class="hcp1">A member of the 
+		 SQL Server sysadmin fixed server 
+		 role must first specify to SQL Server all the Microsoft Windows 
+		 NT® accounts or groups that can connect 
+		 to SQL Server. When using Windows NT 
+		 Authentication, you do not have to specify a login ID or password 
+		 when you connect to SQL Server. Your access to SQL Server is controlled 
+		 by your Windows NT account or group, 
+		 which is authenticated when you log on to the Windows operating 
+		 system on the client machine. When connecting, the SQL Server 
+		 client software requests a Windows trusted connection to SQL Server.</p>
+		<p style="margin-top: 0px; margin-bottom: 0px; margin-left: 52px;">&#160;</p>
+		<p class="hcp1">Windows NT will not open a trusted connection unless the client 
+		 has logged on successfully using a valid Windows NT account. The properties of a trusted connection 
+		 include the Windows NT group and user 
+		 accounts of the client that opened the connection. Because it 
+		 is impossible for a trusted connection to be completed without 
+		 Windows NT having first authenticated 
+		 the user, SQL Server does not have to do anything to authenticate 
+		 your accounts. SQL Server gets the user account information from 
+		 the trusted connection properties and matches them against the 
+		 Windows NT accounts defined as valid SQL Server log-ins. If SQL 
+		 Server finds a match, it accepts the connection. Your Windows 
+		 NT group or user account identifies you on SQL Server.</p>
+ </div></li>
+</ul>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">When SQL Server is running 
+ on Windows NT, members of the sysadmin 
+ fixed server role can specify one of the two authentication modes:</p>
+<p class="hcp1">&#160;</p>
+<ul class="hcp2">
+	<li><p class="hcp1"><font class="hcp5">Windows 
+	 NT Authentication Mode</font>: Only Windows NT Authentication is allowed. 
+	 Users cannot specify a SQL Server login ID.</p></li>
+	<li><p class="hcp1"><font class="hcp5">Mixed 
+	 Mode</font>: If you supply a SQL Server login ID when connecting, 
+	 it is authenticated using SQL Server Authentication. If you do not 
+	 supply a SQL Server login ID, it is authenticated using Windows NT 
+	 Authentication.</p></li>
+</ul>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">These modes are specified 
+ during setup or with SQL Server Enterprise Manager. The Windows 95/98 
+ operating system does not support the server side of the trusted connection 
+ API. When SQL Server is running on Windows 95/98, it does not support 
+ Windows NT Authentication. Every user must supply a SQL Server login when 
+ they connect. When SQL Server is running on Windows NT, Windows 95/98 
+ clients can connect to it using Windows NT Authentication.</p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">One of the properties of 
+ a login is the default database. When a login connects to SQL Server, 
+ this default database becomes the current database for the connection, 
+ unless the connection request specifies that another database be made 
+ the current database. For any query, please contact <font color="#0000FF"><a 
+	 href="https://support.microsoft.com" target="_blank">Microsoft Support</a>.</font></p>
+<p class="hcp1">&#160;</p>
+<p class="hcp1">We can save the credential 
+ settings for SQL login in a file using 'Save Settings to' option. You 
+ can browse to a location and save the file to that location. You can use 
+ this anytime by using the 'Load from a file' hyperlink on the screen.</p>
+
+
+<script type="text/javascript" language="JavaScript1.2">//<![CDATA[
+	if( typeof( TextPopupInit ) != 'function' ) TextPopupInit = new Function();
+	TextPopupInit('a1','POPUP496786539');
+	TextPopupInit('a2','POPUP496786775');
+//]]></script>
+</body>
+</html>
