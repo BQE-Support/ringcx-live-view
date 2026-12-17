@@ -113,6 +113,78 @@
   .theme-menu button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
   .theme-menu .sw { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex: none; }
 
+  /* Retro 70s and Crescent & Lantern (2026-12-17), open to everyone from the Theme menu. Retro: cream, burnt orange,
+     mustard and avocado stripes, a daisy by the title. Crescent & Lantern: night blue with gold lanterns and a crescent (Ramadan, Eid and
+     other Islamic holidays). The RingCX state colors stay as they are. */
+:root[data-theme="retro"] {
+    --bg: #F4E9D4; --surface: #FFF7E8; --surface-alt: #EFDDBB; --border: #DCC497;
+    --ink: #3B2414; --ink-2: #6B4A2B; --ink-3: #9C8060;
+    --accent: #C8561B; --accent-soft: #F8DDC4;
+    --good: #5F7F1F; --good-soft: #E7EFD2;
+    --warning: #B5800F; --warning-soft: #F8E8BE;
+    --critical: #A8322A; --critical-soft: #F5D9D2;
+    --seg-main: #C8561B; --seg-premium: #5F7F1F; --seg-low: #8B4A6B;
+    --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.07);
+  }
+:root[data-theme="retro"] body { padding-top: 26px; }
+:root[data-theme="retro"] body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 26px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='26' viewBox='0 0 150 26'%3E %3Cpath d='M0 6 Q37.5 1 75 6 T150 6' fill='none' stroke='%237B3F1D' stroke-width='3.2'/%3E %3Cpath d='M0 10 Q37.5 5 75 10 T150 10' fill='none' stroke='%23C8561B' stroke-width='3.2'/%3E %3Cpath d='M0 14 Q37.5 9 75 14 T150 14' fill='none' stroke='%23E3A21A' stroke-width='3.2'/%3E %3Cpath d='M0 18 Q37.5 13 75 18 T150 18' fill='none' stroke='%237F9A2E' stroke-width='3.2'/%3E%3C/svg%3E") repeat-x;
+  }
+:root[data-theme="retro"] h1::after {
+    content: ""; display: inline-block; vertical-align: -6px; margin-left: 10px; width: 36px; height: 30px;
+    background-size: contain !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='80' viewBox='0 0 96 80'%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(0 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(45 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(90 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(135 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(180 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(225 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(270 48 40)'/%3E%3Cellipse cx='48' cy='22' rx='8' ry='17' fill='%23E3A21A' stroke='%23B5800F' stroke-width='1.5' transform='rotate(315 48 40)'/%3E%3Ccircle cx='48' cy='40' r='11' fill='%23C8561B'/%3E%3Ccircle cx='48' cy='40' r='5' fill='%237B3F1D'/%3E%3C/svg%3E") no-repeat;
+  }
+:root[data-theme="lantern"] {
+    --bg: #0E1A24; --surface: #142433; --surface-alt: #1B3042; --border: #2A4359;
+    --ink: #F3EDDF; --ink-2: #CFC6B0; --ink-3: #8F9294;
+    --accent: #45C4A0; --accent-soft: #183A3A;
+    --good: #5CC79A; --good-soft: #143028;
+    --warning: #F5C76A; --warning-soft: #2F3B3A;
+    --critical: #EE7B7B; --critical-soft: #3A2228;
+    --seg-main: #45C4A0; --seg-premium: #D9B45A; --seg-low: #B794F6;
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 6px 20px rgba(0,0,0,0.35);
+    --rc-green: #4CC764; --rc-grey: #8B93A1; --rc-yellow: #F2C14E; --rc-red: #EF6B6B;
+  }
+:root[data-theme="lantern"] body { padding-top: 26px; }
+:root[data-theme="lantern"] body::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 26px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='26' viewBox='0 0 150 26'%3E%3Cpath d='M0 2 Q37.5 8 75 2 T150 2' fill='none' stroke='%23C9A54C' stroke-width='1'/%3E%3Cg transform='translate(22 11) scale(1)'%3E%3Cpath d='M0 -6 V-3' stroke='%23C9A54C' stroke-width='1'/%3E%3Cpath d='M-2 -3 h4 l1.5 2 h-7z' fill='%23C9A54C'/%3E%3Cpath d='M-3.5 -1 h7 v8 l-1.5 2 h-4 l-1.5 -2z' fill='%23D9B45A'/%3E%3Crect x='-2' y='0.5' width='4' height='6' rx='1' fill='%23FFE9A8'/%3E%3Cpath d='M-1.5 9 h3 l-1.5 2z' fill='%23C9A54C'/%3E%3C/g%3E%3Cpath d='M52 11 l0.9 2.4 2.4 0.9 -2.4 0.9 -0.9 2.4 -0.9 -2.4 -2.4 -0.9 2.4 -0.9z' fill='%23D9B45A'/%3E%3Ccircle cx='75' cy='14' r='1' fill='%23F3EDDF'/%3E%3Cg transform='translate(98 11) scale(0.8)'%3E%3Cpath d='M0 -6 V-3' stroke='%23C9A54C' stroke-width='1'/%3E%3Cpath d='M-2 -3 h4 l1.5 2 h-7z' fill='%23C9A54C'/%3E%3Cpath d='M-3.5 -1 h7 v8 l-1.5 2 h-4 l-1.5 -2z' fill='%23D9B45A'/%3E%3Crect x='-2' y='0.5' width='4' height='6' rx='1' fill='%23FFE9A8'/%3E%3Cpath d='M-1.5 9 h3 l-1.5 2z' fill='%23C9A54C'/%3E%3C/g%3E%3Cpath d='M128 13 l0.9 2.4 2.4 0.9 -2.4 0.9 -0.9 2.4 -0.9 -2.4 -2.4 -0.9 2.4 -0.9z' fill='%23D9B45A'/%3E%3C/svg%3E") repeat-x;
+  }
+:root[data-theme="lantern"] h1::after {
+    content: ""; display: inline-block; vertical-align: -6px; margin-left: 10px; width: 36px; height: 30px;
+    background-size: contain !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='80' viewBox='0 0 96 80'%3E%3Cmask id='c'%3E%3Crect width='96' height='80' fill='white'/%3E%3Ccircle cx='44' cy='30' r='22' fill='black'/%3E%3C/mask%3E%3Ccircle cx='32' cy='40' r='26' fill='%23D9B45A' mask='url(%23c)'/%3E%3Cg transform='translate(74 30) scale(3.2)'%3E%3Cpath d='M0 -6 V-3' stroke='%23C9A54C' stroke-width='1'/%3E%3Cpath d='M-2 -3 h4 l1.5 2 h-7z' fill='%23C9A54C'/%3E%3Cpath d='M-3.5 -1 h7 v8 l-1.5 2 h-4 l-1.5 -2z' fill='%23D9B45A'/%3E%3Crect x='-2' y='0.5' width='4' height='6' rx='1' fill='%23FFE9A8'/%3E%3Cpath d='M-1.5 9 h3 l-1.5 2z' fill='%23C9A54C'/%3E%3C/g%3E%3C/svg%3E") no-repeat;
+  }
+  /* DOS (2026-12-17): a black text-mode screen. VGA text colors, a monospace font everywhere, square corners, no shadows,
+     and a C:\> prompt with a blinking cursor on the title. */
+  :root[data-theme="dos"] {
+    --bg: #000000; --surface: #000000; --surface-alt: #1C1C1C; --border: #AAAAAA;
+    --ink: #C0C0C0; --ink-2: #AAAAAA; --ink-3: #808080; --idle: #808080;
+    --accent: #55FFFF; --accent-soft: #003F3F;
+    --good: #55FF55; --good-soft: #1C1C1C;
+    --warning: #FFFF55; --warning-soft: #1C1C1C;
+    --critical: #FF5555; --critical-soft: #1C1C1C;
+    --seg-main: #55FFFF; --seg-premium: #55FF55; --seg-low: #FF55FF;
+    --shadow: none;
+    --rc-green: #55FF55; --rc-grey: #AAAAAA; --rc-yellow: #FFFF55; --rc-red: #FF5555;
+    --sans: Consolas, "Lucida Console", "Courier New", monospace; --serif: Consolas, "Lucida Console", "Courier New", monospace;
+  }
+  :root[data-theme="dos"] body, :root[data-theme="dos"] button, :root[data-theme="dos"] input, :root[data-theme="dos"] select { font-family: var(--sans) !important; }
+  :root[data-theme="dos"] *, :root[data-theme="dos"] *::before, :root[data-theme="dos"] *::after { border-radius: 0 !important; box-shadow: none !important; }
+  :root[data-theme="dos"] h1, :root[data-theme="dos"] h2, :root[data-theme="dos"] h3 { font-family: var(--sans) !important; letter-spacing: 0; }
+  :root[data-theme="dos"] h1::before { content: "C:\\> "; color: var(--ink-2); }
+  :root[data-theme="dos"] h1::after { content: "_"; margin-left: 2px; animation: dosBlink 1.06s steps(1) infinite; }
+  @keyframes dosBlink { 50% { opacity: 0; } }
+  .theme-editor { min-width: 240px; padding: 10px 12px; }
+  .theme-editor h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
+  .theme-editor label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-2); margin: 5px 0; }
+  .theme-editor input[type=color] { width: 44px; height: 26px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: none; cursor: pointer; }
+  .theme-editor .te-note { font-size: 11.5px; color: var(--critical); margin: 6px 0 0; min-height: 14px; }
+  .theme-editor .te-btns { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+  .theme-editor .te-btns button { width: auto; border: 1px solid var(--border); background: var(--surface-alt); padding: 4px 12px; }
+
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; }
   .wrap { max-width: 1700px; margin: 0 auto; padding: 12px 16px 24px; }
@@ -546,7 +618,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.26<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.27<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -771,12 +843,68 @@
     var id = themeViewerId(), t = (id && ui.themes && ui.themes[id]) || ui.theme;
     if (SEASONAL.indexOf(t) >= 0) t = seasonOk() ? CONFIG.SEASON_THEME : null;   // a saved seasonal choice follows the season; a shared browser's doesn't carry to others
     if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
+    applyCustom(t === "custom" ? (id && ui.customs && ui.customs[id]) || ui.custom || null : null);
   }
   applyTheme();
   // Theme menu (2026-12-17): the Theme button opens a pick list (light, dark, Midnight Plum, and the season's theme).
   var THEME_LIST = [["light", "Light", "#F5F6F9", "#3454D1"], ["dark", "Dark", "#0C1220", "#7C93F5"],
-    ["plum", "Midnight Plum", "#150F1F", "#B794F6"]];
+    ["plum", "Midnight Plum", "#150F1F", "#B794F6"],
+    ["retro", "Retro", "#F4E9D4", "#C8561B"], ["lantern", "Crescent & Lantern", "#0E1A24", "#D9B45A"], ["dos", "DOS", "#000000", "#55FFFF"]];
   var SEASON_SWATCH = { winter: ["Winter", "#E2EAF3", "#2F6BAE"], harvest: ["Harvest", "#F1E4CF", "#C2561A"] };
+  // Custom colors (2026-12-17): "Custom colors" in the Theme menu opens an editor with four pickers (page, cards, text,
+  // highlights); the rest of the palette is worked out from them. Status colors pick their light or dark set from the page color.
+  function customVars() { return ["--bg", "--surface", "--surface-alt", "--border", "--ink", "--ink-2", "--ink-3", "--idle", "--accent", "--accent-soft",
+    "--seg-main", "--good", "--good-soft", "--warning", "--warning-soft", "--critical", "--critical-soft", "--shadow",
+    "--rc-green", "--rc-grey", "--rc-yellow", "--rc-red"]; }   // a function, so applyTheme() can call applyCustom before this line runs
+  function hexRgb(h) { h = String(h || "#000000").replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) || 0; }); }
+  function mixHex(a, b, t) { var x = hexRgb(a), y = hexRgb(b); return "#" + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0"); }).join(""); }
+  function lumOf(h) { var c = hexRgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function contrastOf(a, b) { var x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function toHex(css) {   // computed custom properties come back as written (#rrggbb or #rgb); anything else falls back to black
+    css = String(css || "").trim(); if (/^#[0-9a-f]{3}$/i.test(css)) css = "#" + css.slice(1).split("").map(function (c) { return c + c; }).join("");
+    return /^#[0-9a-f]{6}$/i.test(css) ? css.toLowerCase() : "#000000";
+  }
+  function colorsNow() { var cs = getComputedStyle(document.documentElement); return { bg: toHex(cs.getPropertyValue("--bg")), surface: toHex(cs.getPropertyValue("--surface")), ink: toHex(cs.getPropertyValue("--ink")), accent: toHex(cs.getPropertyValue("--accent")) }; }
+  function applyCustom(c) {
+    var st = document.documentElement.style;
+    if (!c) { customVars().forEach(function (k) { st.removeProperty(k); }); return; }
+    var dark = lumOf(c.bg) < 0.18, s = c.surface;
+    var good = dark ? "#5CC79A" : "#1E8A5F", warn = dark ? "#F5C76A" : "#A9741A", crit = dark ? "#EE7B7B" : "#C23B3B";
+    var v = { "--bg": c.bg, "--surface": s, "--surface-alt": mixHex(s, c.ink, 0.07), "--border": mixHex(s, c.ink, 0.17),
+      "--ink": c.ink, "--ink-2": mixHex(c.ink, s, 0.28), "--ink-3": mixHex(c.ink, s, 0.5), "--idle": mixHex(c.ink, s, 0.5),
+      "--accent": c.accent, "--accent-soft": mixHex(s, c.accent, dark ? 0.22 : 0.14), "--seg-main": c.accent,
+      "--good": good, "--good-soft": mixHex(s, good, dark ? 0.2 : 0.13), "--warning": warn, "--warning-soft": mixHex(s, warn, dark ? 0.2 : 0.15),
+      "--critical": crit, "--critical-soft": mixHex(s, crit, dark ? 0.2 : 0.13),
+      "--shadow": dark ? "0 1px 2px rgba(0,0,0,0.4), 0 6px 20px rgba(0,0,0,0.35)" : "0 1px 2px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.07)",
+      "--rc-green": dark ? "#4CC764" : "#2EA043", "--rc-grey": dark ? "#8B93A1" : "#9AA0A6", "--rc-yellow": dark ? "#F2C14E" : "#E5A50A", "--rc-red": dark ? "#EF6B6B" : "#D93F3F" };
+    Object.keys(v).forEach(function (k) { st.setProperty(k, v[k]); });
+  }
+  function customEditor(btn, start, saved, onChange) {
+    var old = document.querySelector(".theme-menu"); if (old) old.remove();
+    var c = Object.assign({}, saved || start), first = Object.assign({}, start);
+    var m = document.createElement("div"); m.className = "theme-menu theme-editor"; m.setAttribute("role", "dialog");
+    var rows = [["bg", "Page background"], ["surface", "Cards"], ["ink", "Text"], ["accent", "Highlights"]];
+    m.innerHTML = "<h4>Custom colors</h4>" + rows.map(function (r) { return '<label>' + r[1] + '<input type="color" data-k="' + r[0] + '" value="' + c[r[0]] + '"></label>'; }).join("") +
+      '<p class="te-note"></p><div class="te-btns"><button type="button" data-te="reset">Start over</button><button type="button" data-te="done">Done</button></div>';
+    document.body.appendChild(m);
+    var r = btn.getBoundingClientRect();
+    m.style.top = (r.bottom + 4) + "px"; m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + "px";
+    function note() { var low = contrastOf(c.ink, c.surface) < 4.5 || contrastOf(c.ink, c.bg) < 4.5; m.querySelector(".te-note").textContent = low ? "Text may be hard to read on these colors." : ""; }
+    function sync() { rows.forEach(function (r) { m.querySelector('[data-k="' + r[0] + '"]').value = c[r[0]]; }); }
+    m.addEventListener("input", function (ev) { var k = ev.target.getAttribute("data-k"); if (!k) return; c[k] = ev.target.value; onChange(Object.assign({}, c)); note(); });
+    m.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-te]"); if (!b) return;
+      if (b.getAttribute("data-te") === "reset") { c = Object.assign({}, first); sync(); onChange(Object.assign({}, c)); note(); } else close();
+    });
+    function close(ev) {
+      if (ev && ev.type === "keydown" && ev.key !== "Escape") return;
+      if (ev && ev.type === "mousedown" && (m.contains(ev.target) || ev.target === btn)) return;
+      m.remove(); document.removeEventListener("mousedown", close, true); document.removeEventListener("keydown", close, true);
+    }
+    document.addEventListener("mousedown", close, true); document.addEventListener("keydown", close, true);
+    note(); onChange(Object.assign({}, c));
+  }
+  var CUSTOM_ITEM = ["custom", "Custom colors…", "#FF8A5B", "#5B8CFF"];
   function themeNow() { return document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
   function themeMenu(btn, items, cur, pick) {
     var old = document.querySelector(".theme-menu"); if (old) { old.remove(); return; }
@@ -798,12 +926,23 @@
   $("themeBtn").addEventListener("click", function () {
     var items = THEME_LIST.slice(), s = CONFIG.SEASON_THEME;
     if (seasonOk() && SEASON_SWATCH[s]) items.push([s].concat(SEASON_SWATCH[s]));
-    themeMenu(this, items, themeNow(), function (t) {
+    var btn = this; items.push(CUSTOM_ITEM);
+    themeMenu(btn, items, themeNow(), function (t) {
       var id = themeViewerId();
-      if (SEASONAL.indexOf(t) < 0) ui.theme = t;   // also the default for this browser before anyone signs in (never seasonal)
-      if (id) { ui.themes = ui.themes || {}; ui.themes[id] = t; }
-      document.documentElement.setAttribute("data-theme", t);
-      save(UI_KEY, ui);
+      function keep(t2) {
+        if (SEASONAL.indexOf(t2) < 0) ui.theme = t2;   // also the default for this browser before anyone signs in (never seasonal)
+        if (id) { ui.themes = ui.themes || {}; ui.themes[id] = t2; }
+        save(UI_KEY, ui);
+      }
+      if (t === "custom") {   // custom colors are kept per supervisor too
+        var start = colorsNow(), saved = (id && ui.customs && ui.customs[id]) || ui.custom || null;
+        customEditor(btn, start, saved, function (c) {
+          ui.custom = c; if (id) { ui.customs = ui.customs || {}; ui.customs[id] = c; }
+          document.documentElement.setAttribute("data-theme", "custom"); applyCustom(c); keep("custom");
+        });
+        return;
+      }
+      applyCustom(null); document.documentElement.setAttribute("data-theme", t); keep(t);
     });
   });
 
