@@ -177,6 +177,24 @@
   :root[data-theme="dos"] h1::before { content: "C:\\> "; color: var(--ink-2); }
   :root[data-theme="dos"] h1::after { content: "_"; margin-left: 2px; animation: dosBlink 1.06s steps(1) infinite; }
   @keyframes dosBlink { 50% { opacity: 0; } }
+  /* Matrix (2026-12-17): green-on-black with katakana and digits falling behind the board (a canvas, #matrixRain, added
+     only while this theme is on). Cards are slightly see-through; motion stops for people who ask for reduced motion. */
+  :root[data-theme="matrix"] {
+    --bg: #000000; --surface: rgba(0,10,3,0.86); --surface-alt: #021A0B; --border: #0F5F2A;
+    --ink: #8CFFA8; --ink-2: #47D873; --ink-3: #2E9C50; --idle: #2E9C50;
+    --accent: #00FF66; --accent-soft: #003A17;
+    --good: #33FF66; --good-soft: #062A12;
+    --warning: #E8FF55; --warning-soft: #1A2508;
+    --critical: #FF5C5C; --critical-soft: #2E0B0B;
+    --seg-main: #00FF66; --seg-premium: #7CFFCB; --seg-low: #C6FF5C;
+    --shadow: 0 0 0 1px rgba(0,255,102,0.06), 0 6px 18px rgba(0,0,0,0.6);
+    --rc-green: #33FF66; --rc-grey: #6E8F77; --rc-yellow: #E8FF55; --rc-red: #FF4D4D;
+    --sans: Consolas, "Lucida Console", "Courier New", monospace; --serif: Consolas, "Lucida Console", "Courier New", monospace;
+  }
+  :root[data-theme="matrix"] body { background: transparent; }
+  :root[data-theme="matrix"] body, :root[data-theme="matrix"] button, :root[data-theme="matrix"] input, :root[data-theme="matrix"] select { font-family: var(--sans) !important; }
+  :root[data-theme="matrix"] h1 { font-family: var(--sans) !important; color: #00FF66; text-shadow: 0 0 8px rgba(0,255,102,0.7); }
+  #matrixRain { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.38; }
   .theme-editor { min-width: 240px; padding: 10px 12px; }
   .theme-editor h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
   .theme-editor label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-2); margin: 5px 0; }
@@ -618,7 +636,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.27<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.28<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -849,7 +867,7 @@
   // Theme menu (2026-12-17): the Theme button opens a pick list (light, dark, Midnight Plum, and the season's theme).
   var THEME_LIST = [["light", "Light", "#F5F6F9", "#3454D1"], ["dark", "Dark", "#0C1220", "#7C93F5"],
     ["plum", "Midnight Plum", "#150F1F", "#B794F6"],
-    ["retro", "Retro", "#F4E9D4", "#C8561B"], ["lantern", "Crescent & Lantern", "#0E1A24", "#D9B45A"], ["dos", "DOS", "#000000", "#55FFFF"]];
+    ["retro", "Retro", "#F4E9D4", "#C8561B"], ["lantern", "Crescent & Lantern", "#0E1A24", "#D9B45A"], ["dos", "DOS", "#000000", "#55FFFF"], ["matrix", "Matrix", "#000000", "#00FF66"]];
   var SEASON_SWATCH = { winter: ["Winter", "#E2EAF3", "#2F6BAE"], harvest: ["Harvest", "#F1E4CF", "#C2561A"] };
   // Custom colors (2026-12-17): "Custom colors" in the Theme menu opens an editor with four pickers (page, cards, text,
   // highlights); the rest of the palette is worked out from them. Status colors pick their light or dark set from the page color.
@@ -905,6 +923,40 @@
     note(); onChange(Object.assign({}, c));
   }
   var CUSTOM_ITEM = ["custom", "Custom colors…", "#FF8A5B", "#5B8CFF"];
+  // Matrix rain (2026-12-17): runs only while the Matrix theme is on (watches data-theme), about 16 frames a second,
+  // paused in hidden tabs; a still frame for people who ask for reduced motion.
+  (function () {
+    var cv = null, ctx = null, timer = null, drops = [], W = 0, H = 0, FS = 16;
+    var CH = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789";
+    function size() {
+      W = cv.width = innerWidth; H = cv.height = innerHeight;
+      var n = Math.ceil(W / FS), d = [];
+      for (var i = 0; i < n; i++) d.push(drops[i] != null ? drops[i] : Math.random() * -H / FS);
+      drops = d; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+    }
+    function step() {
+      ctx.fillStyle = "rgba(0,0,0,0.08)"; ctx.fillRect(0, 0, W, H); ctx.font = FS + "px Consolas, monospace";
+      for (var i = 0; i < drops.length; i++) {
+        var y = drops[i] * FS;
+        ctx.fillStyle = Math.random() < 0.04 ? "#D6FFE0" : "#00C247";
+        ctx.fillText(CH.charAt(Math.floor(Math.random() * CH.length)), i * FS, y);
+        if (y > H && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 1;
+      }
+    }
+    function start() {
+      if (cv) return;
+      cv = document.createElement("canvas"); cv.id = "matrixRain"; cv.setAttribute("aria-hidden", "true");
+      document.body.insertBefore(cv, document.body.firstChild); ctx = cv.getContext("2d");
+      size(); addEventListener("resize", size);
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { for (var k = 0; k < 80; k++) step(); return; }
+      timer = setInterval(function () { if (!document.hidden) step(); }, 60);
+    }
+    function stop() { if (!cv) return; clearInterval(timer); timer = null; removeEventListener("resize", size); cv.remove(); cv = null; ctx = null; drops = []; }
+    function check() { if (document.documentElement.getAttribute("data-theme") === "matrix") start(); else stop(); }
+    new MutationObserver(check).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    if (document.body) check(); else document.addEventListener("DOMContentLoaded", check);
+  })();
   function themeNow() { return document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
   function themeMenu(btn, items, cur, pick) {
     var old = document.querySelector(".theme-menu"); if (old) { old.remove(); return; }
