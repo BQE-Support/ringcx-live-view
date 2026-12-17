@@ -496,13 +496,20 @@
     function outboundCount(name) { callIndex(); return Object.keys(callIdx.out[lastFirst(name)] || {}).length; }
     // Calls cell: inbound queue calls answered / outbound calls dialed / follow-ups (call tickets from an earlier day
     // they publicly replied to or solved today). Inbound opens their call list.
-    function followupsFor(name) { var w = workFor(name); return w ? w.followups : null; }
+    // Teams calls as follow-ups (2026-12-17): each Teams call of 5+ min counts as one follow-up (In/Out/Fol and
+    // Tickets/hr). They are almost always a follow-up on an open ticket. A past day only counts calls inside that day.
+    function teamsFollowups(name) {
+      var calls = S.teamsFor ? S.teamsFor(name) || [] : [], min = (CONFIG.TEAMS_FU_MIN_SEC || 300) * 1000;
+      var from = S.hist.endAt ? S.hist.since || 0 : 0, to = S.hist.endAt || Infinity;
+      return calls.filter(function (c) { return c[1] - c[0] >= min && c[0] >= from && c[0] < to; });
+    }
+    function followupsFor(name) { var w = workFor(name); return w ? (w.followups == null ? null : w.followups + teamsFollowups(name).length) : null; }
     function callsCell(name, inbound, outbound, fu, noLink) {
       var tip = inbound + " inbound queue calls answered · " + outbound + " outbound calls dialed · " +
-        (fu === null || fu === undefined ? "follow-ups not loaded (or not tracked that day)" : fu + " follow-ups: call tickets from an earlier day they publicly replied to or solved");
+        (fu === null || fu === undefined ? "follow-ups not loaded (or not tracked that day)" : fu + " follow-ups: call tickets from an earlier day they publicly replied to or solved" + (function (n) { return n ? ", plus " + n + " Teams call" + (n === 1 ? "" : "s") + " of 5+ min" : ""; })(teamsFollowups(name).length));
       return "<span title='" + esc(tip) + "'>" + (inbound && !noLink ? "<a href='#' data-agent-calls='" + esc(name) + "' title='Show this agent&#39;s calls today, with recordings'>" + inbound + "</a>" : inbound) +
         "<span class='muted'>/" + (outbound && !noLink ? "<a href='#' data-agent-out='" + esc(name) + "' title='Show their outbound calls today'>" + outbound + "</a>" : outbound) + "/" +
-        (fu === null || fu === undefined ? "–" : (fu && !noLink ? "<a href='#' data-agent-fu='" + esc(name) + "' title='Show the older call tickets they worked today'>" + fu + "</a>" : fu)) + "</span></span>";
+        (fu === null || fu === undefined ? "–" : (fu && !noLink ? "<a href='#' data-agent-fu='" + esc(name) + "' title='Show their follow-ups today: older call tickets and Teams calls'>" + fu + "</a>" : fu)) + "</span></span>";
     }
     function ptMinutes(ms) {
       if (!isFinite(ms)) return null;
@@ -1271,7 +1278,7 @@
             "Tickets " + p.tickets + "/23 · Tickets/hr " + p.vol + "/15 · ES " + p.es + "/5 · CSAT " + p.csat + "/12 = " + Math.round(r.score) + " of 100.";
         case "In/Out/Fol":
           return r.email ? "" : pl(r.answered || 0, "queue call") + " answered · " + pl(r.outbound || 0, "outbound call") + " · " +
-            (r.followups == null ? "follow-ups not loaded" : pl(r.followups, "follow-up") + " (earlier call tickets you replied to or solved today)") + ".";
+            (r.followups == null ? "follow-ups not loaded" : pl(r.followups, "follow-up") + " (earlier call tickets you replied to or solved today, and Teams calls of 5+ min)") + ".";
         case "Calls/hr":
           return r.email ? "" : pl(r.answered || 0, "queue call") + " answered in " + fmtDur(r.login) + " logged in.";
         case "Email/Fol":
@@ -1373,6 +1380,7 @@
       callIndex: callIndex,
       outboundCount: outboundCount,
       followupsFor: followupsFor,
+      teamsFollowups: teamsFollowups,
       callsCell: callsCell,
       ptMinutes: ptMinutes,
       lastFirst: lastFirst,
