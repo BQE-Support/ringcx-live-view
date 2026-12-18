@@ -768,7 +768,10 @@
       var w = r.work || { tookEmail: 0, tookWeb: 0, ewList: [] };
       var emailFol = (w.ewList || []).filter(function (t) { return !t[2] && (t[3] || t[4]); }).length;
       var u = { calls: r.answered || 0, taken: (w.tookEmail || 0) + (w.tookWeb || 0), fol: (r.followups || 0) + emailFol };
-      u.total = u.calls + u.taken + u.fol; u.hrs = (r.login || 0) / 3600; u.rate = u.hrs > 0 ? u.total / u.hrs : 0;
+      // Hours = logged-in time minus Lunch and Break taken while logged in (2026-12-18), the same time Ready leaves
+      // out, so staying logged in for lunch and logging out for it count the same. "Not judged under 2h" still uses login.
+      u.offSec = Math.min(r.offSec || 0, r.login || 0);
+      u.total = u.calls + u.taken + u.fol; u.hrs = Math.max(0, (r.login || 0) - u.offSec) / 3600; u.rate = u.hrs > 0 ? u.total / u.hrs : 0;
       return u;
     }
     function tph2(rows) {
@@ -943,7 +946,7 @@
     function tookPerHr(r) {
       var u = r.tph || tphUnits(r);
       if (u.hrs < 0.25 || (!S.waits.work && !u.calls)) return "<span class='muted'>–</span>";
-      var tip = u.total + " tickets in " + fmtDur(r.login) + ": " + u.calls + " calls + " + u.taken + " email/webform taken + " + u.fol + " follow-ups. " +
+      var tip = u.total + " tickets in " + fmtDur(u.hrs * 3600) + (u.offSec >= 60 ? " (" + fmtDur(r.login) + " logged in, less " + fmtDur(u.offSec) + " Lunch/Break)" : "") + ": " + u.calls + " calls + " + u.taken + " email/webform taken + " + u.fol + " follow-ups. " +
         (r.email ? "Email Team" : "Phone agents") + " average today: " + (u.avg || 0).toFixed(1) + "/hr. " +
         (u.pts == null ? (u.why || "Not judged") + "." : u.pts + "/" + W.vol + " points (full at or above the average, none at half of it).");
       var cls = u.pts == null ? "" : (u.pts === 0 ? "hot" : (u.pts < 10 ? "warmn" : ""));
@@ -1041,7 +1044,7 @@
         parts.es = esr ? esr.pts : 10;
         parts.csat = csr ? csr.pts : 10;
         out.push({ name: who, email: true, work: workFor(who), esr: esr, answered: 0, perHr: null, talk: null, outbound: outboundCount(who), followups: followupsFor(who), score: parts.ready + parts.pickup + parts.start + parts.lunch + (tk ? tk.pts : 15) + parts.es + parts.csat, parts: parts, tk: tk, csat: csr,
-          ready: share, readyMs: ready, slowMs: slow, login: logged / 1000, first: first, firstUnsure: firstUnsure, start: start, lateMin: lateMin,
+          ready: share, readyMs: ready, slowMs: slow, login: logged / 1000, offSec: offMs / 1000, first: first, firstUnsure: firstUnsure, start: start, lateMin: lateMin,
           lunchOver: over >= CONFIG.LUNCH_OVER_WARN_MIN ? Math.round(over) : 0, lunchLvl: ll, lunchFrom: L ? L.from : null, lunchTo: L ? L.to : null, now: now,
           slow2Ms: slow2 });
       });
@@ -1181,7 +1184,7 @@
         parts.csat = csr ? csr.pts : 10;
         var score = parts.ready + parts.rna + parts.start + parts.lunch + (tk ? tk.pts : 15) + parts.es + parts.csat;
         out.push({ name: n, id: p.id,
-          sup: p.sup, answered: answered, talk: c.talk, perHr: perHr, rna: p.rna, ready: ready, login: p.login, score: score, parts: parts, tk: tk, esr: esr, csat: csr,
+          sup: p.sup, answered: answered, talk: c.talk, perHr: perHr, rna: p.rna, ready: ready, login: p.login, offSec: p.off || 0, score: score, parts: parts, tk: tk, esr: esr, csat: csr,
           work: workFor(n), emailCreditSec: credit.ready, teamsSec: teamsSec, outbound: outboundCount(n), followups: followupsFor(n),
           lunchOver: L && L.over >= CONFIG.LUNCH_OVER_WARN_MIN ? Math.round(L.over) : 0, lunchLvl: ll, lateMin: lateMin, lateConf: lg.conf || null,
           lunchFrom: L ? L.from : null, lunchTo: L ? L.to : null });
@@ -1314,7 +1317,7 @@
         case "Email/Fol":
           return pl(took, "email or webform ticket") + " you took today · " + pl(efol, "follow-up") + " (email and webform tickets you replied to or solved without taking them today).";
         case "Tickets/hr":
-          return (u.total || 0) + " tickets in " + fmtDur(r.login) + ": " + (u.calls || 0) + " calls + " + (u.phoneOnly ? "" : (u.taken || 0) + " email/webform taken + ") + (u.fol || 0) + " follow-ups" + (u.phoneOnly ? " (phone only: email/webform taken isn't counted)" : "") + ". " +
+          return (u.total || 0) + " tickets in " + fmtDur((u.hrs || 0) * 3600) + (u.offSec >= 60 ? " (logged in " + fmtDur(r.login) + ", less " + fmtDur(u.offSec) + " Lunch/Break)" : "") + ": " + (u.calls || 0) + " calls + " + (u.phoneOnly ? "" : (u.taken || 0) + " email/webform taken + ") + (u.fol || 0) + " follow-ups" + (u.phoneOnly ? " (phone only: email/webform taken isn't counted)" : "") + ". " +
             (u.pts == null ? "Not judged yet (under 2 logged-in hours): " + W.vol + "/" + W.vol + "." : p.vol + "/" + W.vol + " points.");
         case "Talk":
           return r.email ? "" : "Talk time on your answered calls today.";
