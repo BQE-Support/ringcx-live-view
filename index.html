@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#3454D1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
-<script src="scoring.js?v=7.38"></script>   <!-- scorecard rules (docs/_shared/scoring.js); bump ?v= when it changes -->
+<script src="scoring.js?v=7.39"></script>   <!-- scorecard rules (docs/_shared/scoring.js); bump ?v= when it changes -->
 <style>
   :root {
     --bg: #F5F6F9; --surface: #FFFFFF; --surface-alt: #ECEFF5; --border: #DDE1EA;
@@ -689,7 +689,7 @@
           <li>The page checks for a newer published version every 5 minutes, and whenever you come back to the window. If there is one, it reloads itself. You stay signed in and keep your settings and history.</li>
         </ul>
       </details>
-      <footer>BQE Software · Internal · RingCX Live View · Version 7.38<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
+      <footer>BQE Software · Internal · RingCX Live View · Version 7.39<span id="rollbackWrap" hidden> · <a href="#" id="rollbackBtn" title="Put an earlier published version of this page back">Roll back</a></span></footer>
       <div id="rollbackBox" class="panel" hidden style="max-width:760px;margin:8px auto"></div>
       <dialog class="week-report" id="weekReport">
         <div class="wr-head">
@@ -3165,8 +3165,16 @@
     // v 6 = the current scorecard (Tickets/hr scored, straight-line Ready, handled tickets count, email aliases, 2026-10-30); days saved under older rules are rebuilt and saved
     // again while snapshots last.
     // Every day is saved, weekends too (2026-10-30): some people's shifts fall on Saturday or Sunday.
+    // Yesterday waits until its overnight shift ends (noon Pacific). Until then the board reports it as deferred, so
+    // the day is not marked done and the 30-minute check tries again (2026-12-18: morning boards skipped yesterday
+    // and marked the day done, so yesterday was only saved the next morning).
+    var deferred = false;
     var missing = daysBetween(ptYmd(7), ptYmd(1)).filter(function (y) { return !have[y] || (have[y].v || 1) < 13; })
-      .filter(function (y) { return !(Object.keys(SHIFT_BLOCKS).length && y === ptYmd(1) && shiftDayOf(Date.now()) < ptYmd(0)); });   // yesterday's overnight shift may still be running
+      .filter(function (y) {
+        var wait = Object.keys(SHIFT_BLOCKS).length && y === ptYmd(1) && shiftDayOf(Date.now()) < ptYmd(0);   // yesterday's overnight shift may still be running
+        if (wait) deferred = true;
+        return !wait;
+      });
     for (var i = 0; i < missing.length; i++) {
       var d = null;
       try { d = await buildDay(backOf(missing[i])); } catch (e) { d = null; }
@@ -3175,7 +3183,7 @@
       have[missing[i]] = rec;
       try { await dayscoresApi("POST", "", { days: [{ day: missing[i], data: rec }] }); } catch (e) { /* tried again tomorrow or by the Report */ }
     }
-    return have;
+    return deferred;
   }
   async function autoSaveDays() {
     var today = ptYmd(0);
@@ -3186,7 +3194,7 @@
     try {
       var j = await dayscoresApi("GET", "?from=" + ptYmd(7) + "&to=" + ptYmd(1)), have = {};
       (j.days || []).forEach(function (x) { have[String(x.day).slice(0, 10)] = x.data; });
-      await saveMissingDays(have);
+      if (await saveMissingDays(have)) return;   // yesterday not ready yet: check again in 30 minutes
       autoSave.done = today;
       try { localStorage.setItem(key, today); } catch (e) {}
     } catch (e) { /* try again on the next check */ }
