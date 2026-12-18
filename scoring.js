@@ -471,7 +471,7 @@
         // Outbound calls they dialed today (RingCX manual dials), counted apart from queue calls (2026-10-23).
         (S.abandons.all || []).forEach(function (r) {
           if (r.source_type !== "MANUAL OUTBOUND" || !r.connected_name) return;
-          (out[r.connected_name] = out[r.connected_name] || {})[r.UII] = 1;
+          (out[r.connected_name] = out[r.connected_name] || {})[r.UII] = +r.connected_duration || 1;   // seconds on the call
         });
         var curSd = currentShiftYmd();
         function credit(name, uii, talk, ptMin, tms) {
@@ -494,6 +494,12 @@
       return callIdx.map;
     }
     function outboundCount(name) { callIndex(); return Object.keys(callIdx.out[lastFirst(name)] || {}).length; }
+    // Outbound calls of 5+ min (same bar as Teams calls) count toward Tickets/hr (2026-12-18: a 33-min customer call
+    // they dialed earned nothing, while a 5-min Teams call counted).
+    function outboundLong(name) {
+      callIndex(); var o = callIdx.out[lastFirst(name)] || {}, min = CONFIG.TEAMS_FU_MIN_SEC || 300;
+      return Object.keys(o).filter(function (k) { return o[k] >= min; }).length;
+    }
     // Calls cell: inbound queue calls answered / outbound calls dialed / follow-ups (call tickets from an earlier day
     // they publicly replied to or solved today). Inbound opens their call list.
     // Teams calls as follow-ups (2026-12-17): each Teams call of 5+ min counts as one follow-up (In/Out/Fol and
@@ -767,11 +773,11 @@
     function tphUnits(r) {
       var w = r.work || { tookEmail: 0, tookWeb: 0, ewList: [] };
       var emailFol = (w.ewList || []).filter(function (t) { return !t[2] && (t[3] || t[4]); }).length;
-      var u = { calls: r.answered || 0, taken: (w.tookEmail || 0) + (w.tookWeb || 0), fol: (r.followups || 0) + emailFol };
+      var u = { calls: r.answered || 0, out: r.name ? outboundLong(r.name) : 0, taken: (w.tookEmail || 0) + (w.tookWeb || 0), fol: (r.followups || 0) + emailFol };
       // Hours = working time (2026-12-18, tphTimeRcx): logged in + mid-shift logouts - Lunch/Break started with the
       // status, each up to its allowance. "Not judged under 2h" still uses logged-in time.
       u.time = r.tphTime || null;
-      u.total = u.calls + u.taken + u.fol; u.hrs = (u.time ? u.time.work : (r.login || 0)) / 3600; u.rate = u.hrs > 0 ? u.total / u.hrs : 0;
+      u.total = u.calls + u.out + u.taken + u.fol; u.hrs = (u.time ? u.time.work : (r.login || 0)) / 3600; u.rate = u.hrs > 0 ? u.total / u.hrs : 0;
       return u;
     }
     function tphTimeNote(u) {
@@ -784,10 +790,10 @@
       var judged = rows.filter(function (r) { return !r.sup && !r.unranked && (r.login || 0) >= CONFIG.TPH_MIN_LOGIN_SEC; });
       var units = judged.reduce(function (s, r) { return s + r.tph.total; }, 0), hrs = judged.reduce(function (s, r) { return s + r.tph.hrs; }, 0);
       var avg = hrs > 0 ? units / hrs : 0;
-      var units2 = judged.reduce(function (s, r) { return s + r.tph.calls + r.tph.fol; }, 0), avg2 = hrs > 0 ? units2 / hrs : 0;
+      var units2 = judged.reduce(function (s, r) { return s + r.tph.calls + (r.tph.out || 0) + r.tph.fol; }, 0), avg2 = hrs > 0 ? units2 / hrs : 0;
       rows.forEach(function (r) {
         var u = r.tph; u.avg = avg;
-        if (isPhoneOnly(r)) { u.phoneOnly = true; u.total = u.calls + u.fol; u.rate = u.hrs > 0 ? u.total / u.hrs : 0; u.avg = avg2; }
+        if (isPhoneOnly(r)) { u.phoneOnly = true; u.total = u.calls + u.out + u.fol; u.rate = u.hrs > 0 ? u.total / u.hrs : 0; u.avg = avg2; }
         if ((r.login || 0) < CONFIG.TPH_MIN_LOGIN_SEC) { u.pts = null; u.why = "Under " + CONFIG.TPH_MIN_LOGIN_SEC / 3600 + " logged-in hours: not judged, full points"; return; }
         if (!S.waits.work) { u.pts = null; u.why = "Email/webform work not loaded yet: not judged"; return; }
         if (!(avg > 0)) { u.pts = null; u.why = "No group average yet: not judged"; return; }
@@ -951,7 +957,7 @@
     function tookPerHr(r) {
       var u = r.tph || tphUnits(r);
       if (u.hrs < 0.25 || (!S.waits.work && !u.calls)) return "<span class='muted'>–</span>";
-      var tip = u.total + " tickets in " + fmtDur(u.hrs * 3600) + tphTimeNote(u) + ": " + u.calls + " calls + " + u.taken + " email/webform taken + " + u.fol + " follow-ups. " +
+      var tip = u.total + " tickets in " + fmtDur(u.hrs * 3600) + tphTimeNote(u) + ": " + u.calls + " calls + " + (u.out ? u.out + " outbound 5+ min + " : "") + u.taken + " email/webform taken + " + u.fol + " follow-ups. " +
         (r.email ? "Email Team" : "Phone agents") + " average today: " + (u.avg || 0).toFixed(1) + "/hr. " +
         (u.pts == null ? (u.why || "Not judged") + "." : u.pts + "/" + W.vol + " points (full at or above the average, none at half of it).");
       var cls = u.pts == null ? "" : (u.pts === 0 ? "hot" : (u.pts < 10 ? "warmn" : ""));
@@ -1354,7 +1360,7 @@
         case "Email/Fol":
           return pl(took, "email or webform ticket") + " you took today · " + pl(efol, "follow-up") + " (email and webform tickets you replied to or solved without taking them today).";
         case "Tickets/hr":
-          return (u.total || 0) + " tickets in " + fmtDur((u.hrs || 0) * 3600) + tphTimeNote(u) + ": " + (u.calls || 0) + " calls + " + (u.phoneOnly ? "" : (u.taken || 0) + " email/webform taken + ") + (u.fol || 0) + " follow-ups" + (u.phoneOnly ? " (phone only: email/webform taken isn't counted)" : "") + ". " +
+          return (u.total || 0) + " tickets in " + fmtDur((u.hrs || 0) * 3600) + tphTimeNote(u) + ": " + (u.calls || 0) + " calls + " + (u.out ? u.out + " outbound 5+ min + " : "") + (u.phoneOnly ? "" : (u.taken || 0) + " email/webform taken + ") + (u.fol || 0) + " follow-ups" + (u.phoneOnly ? " (phone only: email/webform taken isn't counted)" : "") + ". " +
             (u.pts == null ? "Not judged yet (under 2 logged-in hours): " + W.vol + "/" + W.vol + "." : p.vol + "/" + W.vol + " points.");
         case "Talk":
           return r.email ? "" : "Talk time on your answered calls today.";
@@ -1453,7 +1459,7 @@
       loginInfo: loginInfo,
       observe: observe,
       callIndex: callIndex,
-      outboundCount: outboundCount,
+      outboundCount: outboundCount, outboundLong: outboundLong,
       followupsFor: followupsFor,
       teamsFollowups: teamsFollowups,
       callsCell: callsCell,
