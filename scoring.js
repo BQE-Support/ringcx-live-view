@@ -676,9 +676,25 @@
       var pts = pct === null || !team || team <= floor ? 10 : (pct >= team ? 10 : (pct <= floor ? 0 : 10 * (pct - floor) / (team - floor)));
       return { good: good, bad: bad, n: n, pct: pct, team: team, floor: floor, min: min, pts: Math.round(pts), frac: pts / 10, since: c.since };
     }
+    // 30-day first-contact resolution (2026-12-18, 5 points taken from Tickets/hr so touching a ticket on several days
+    // no longer out-earns solving it once). The server counts their tickets that reached Closed in the last 30 days
+    // (Phone, Email, Webform; email/webform with no public reply left out) and how many were first contact: never
+    // reopened, never passed to another assignee, at most 1 public reply, and a phone ticket solved the day it was
+    // created. Expected = the team rate for each ticket's channel, added up over their tickets, so an agent with more
+    // email isn't held to the phone rate. Full at or above expected, 0 at half of it. Under minTickets = full points.
+    function fcrFor(name) {
+      var c = S.waits.fcr; if (!c || !c.rows) return null;
+      var hits = c.rows.filter(function (r) { return waitIsFor(name, { name: r[0], email: r[1] }); });
+      var n = hits.reduce(function (s, r) { return s + (+r[2] || 0); }, 0), f = hits.reduce(function (s, r) { return s + (+r[3] || 0); }, 0),
+        exp = hits.reduce(function (s, r) { return s + (+r[4] || 0); }, 0), min = c.minTickets || 20;
+      var judged = n >= min && exp > 0, ratio = judged ? f / exp : null;
+      var frac = judged ? Math.max(0, Math.min(1, (ratio - 0.5) / 0.5)) : 1;
+      return { n: n, f: f, exp: exp, pct: n ? f / n : null, expPct: n ? exp / n : null, ratio: ratio, min: min, frac: frac, pts: Math.round(W.fcr * frac), since: c.since, teamRates: c.teamRates || {} };
+    }
     // ---------------- the scorecard (2026-10-30; replaces the v5.62 card) ----------------
-    // Ready 25, RNA / pickup 10, start 5, lunch 5, ticket timeliness 23, Tickets/hr 15, ES 5, CSAT 12 = 100 (weights 2026-10-30).
-    var W = { ready: 25, rna: 10, start: 5, lunch: 5, tickets: 23, vol: 15, es: 5, csat: 12 };
+    // Ready 25, RNA / pickup 10, start 5, lunch 5, ticket timeliness 23, Tickets/hr 10, ES 5, CSAT 12, FCR 5 = 100
+    // (weights 2026-10-30; 2026-12-18 Tickets/hr 15 -> 10 to fund first-contact resolution 5).
+    var W = { ready: 25, rna: 10, start: 5, lunch: 5, tickets: 23, vol: 10, es: 5, csat: 12, fcr: 5 };
     // Ticket timeliness: share of their due or handled tickets that were late. A ticket is "owned" once (however many
     // snapshots or statuses it had that day) once its deadline passed or they handled it; it adds 2 to "late" when 2+ days past (1 otherwise); the late
     // share is capped at 100%, so the part never goes below 0. The deadline restarts when the ticket was given to them
@@ -740,7 +756,7 @@
       var pts = rate === null ? 5 : (rate <= lo ? 5 : (rate >= hi ? 0 : 5 * (hi - rate) / (hi - lo)));
       return { w: w, tickets: tickets, rate: rate, pts: Math.round(pts), min: e.minTickets2, since: e.since };
     }
-    // Tickets/hr (10 points): calls answered + email/webform tickets taken + follow-ups (tickets they publicly replied
+    // Tickets/hr (10 points; was 15 until 2026-12-18): calls answered + email/webform tickets taken + follow-ups (tickets they publicly replied
     // to or solved without taking them that day: earlier call tickets and email/webform), per logged-in hour.
     // Each ticket counts once. Scored against their group's average that day (phone agents, or the Email Team; total
     // tickets / total hours of everyone in the group logged in 2h+): 10 at or above it, 0 at half of it, in proportion
@@ -788,12 +804,13 @@
         var tkAsOf = isOvernight(r.name) && S.hist.scoreYmd ? Math.min(Date.now(), shiftWindow(S.hist.scoreYmd).to) : asOf;
         r.tk = ticketTimeliness2(r.name, tkAsOf); v.tickets = r.tk ? r.tk.pts : W.tickets;
         r.es2 = es2For(r.name); v.es = r.es2 ? r.es2.pts : 5;
+        r.fcr = fcrFor(r.name); v.fcr = r.fcr ? r.fcr.pts : W.fcr;
         r.parts = v;
       });
       tph2(rows);
       rows.forEach(function (r) {
         var v = r.parts; v.vol = r.tph && r.tph.pts != null ? r.tph.pts : W.vol;   // "vol": the key saved days use
-        r.score = v.ready + (r.email ? v.pickup : v.rna) + v.start + v.lunch + v.tickets + v.es + v.vol + v.csat;
+        r.score = v.ready + (r.email ? v.pickup : v.rna) + v.start + v.lunch + v.tickets + v.es + v.vol + v.csat + v.fcr;
       });
     }
     function csatCell(r) {
@@ -804,6 +821,17 @@
       if (c.pct === null) return "<span class='muted' title='" + esc(tip) + "'>" + (c.n ? c.n + " rated" : "n/a") + "</span>";
       var cls = c.pct <= c.floor ? "hot" : (c.team && c.pct < c.team ? "warmn" : "good");
       return "<span class='" + cls + "' title='" + esc(tip) + "'>" + Math.round(c.pct * 100) + "%</span> <span class='muted tiny'>(" + c.n + ")</span>";
+    }
+    function fcrCell(r) {
+      var c = r.fcr;
+      if (!c) return "<span class='muted' title='Not loaded yet'>–</span>";
+      var tr = c.teamRates || {}, pc = function (x) { return Math.round((x || 0) * 100) + "%"; };
+      var tip = c.f + " of " + c.n + " closed tickets since " + ymdLabel(c.since) + " resolved on first contact (never reopened or reassigned, at most 1 public reply, phone solved the same day)" +
+        "; team: phone " + pc(tr.phone) + ", email " + pc(tr.email) + ", webform " + pc(tr.webform) + "; expected for their mix " + pc(c.expPct) +
+        (c.ratio === null ? ". Under " + c.min + " closed tickets: not enough to judge, full points." : ". " + (r.parts && r.parts.fcr != null ? r.parts.fcr : c.pts) + "/5 points (full at or above expected, none at half of it).");
+      if (c.ratio === null) return "<span class='muted' title='" + esc(tip) + "'>" + (c.n ? c.n + " closed" : "n/a") + "</span>";
+      var cls = c.ratio <= 0.5 ? "hot" : (c.ratio < 1 ? "warmn" : "good");
+      return "<span class='" + cls + "' title='" + esc(tip) + "'>" + pc(c.pct) + "</span> <span class='muted tiny'>(" + c.n + ")</span>";
     }
     function esCell(r) {
       var e = r.es2;
@@ -917,7 +945,7 @@
       if (u.hrs < 0.25 || (!S.waits.work && !u.calls)) return "<span class='muted'>–</span>";
       var tip = u.total + " tickets in " + fmtDur(r.login) + ": " + u.calls + " calls + " + u.taken + " email/webform taken + " + u.fol + " follow-ups. " +
         (r.email ? "Email Team" : "Phone agents") + " average today: " + (u.avg || 0).toFixed(1) + "/hr. " +
-        (u.pts == null ? (u.why || "Not judged") + "." : u.pts + "/15 points (full at or above the average, none at half of it).");
+        (u.pts == null ? (u.why || "Not judged") + "." : u.pts + "/" + W.vol + " points (full at or above the average, none at half of it).");
       var cls = u.pts == null ? "" : (u.pts === 0 ? "hot" : (u.pts < 10 ? "warmn" : ""));
       return "<span class='" + cls + "' title='" + esc(tip) + "'>" + u.rate.toFixed(1) + "</span>";
     }
@@ -1025,8 +1053,9 @@
       var p = r.parts, tk = r.tk, e = r.es2, v = r.tph || {};
       return "Ready " + p.ready + "/25" + (r.ready == null ? " (not enough time watched yet)" : "") + (r.email ? " · Pickup " + p.pickup + "/10" : " · RNA " + p.rna + "/10") + " · Start " + p.start + "/5 · Lunch " + p.lunch + "/5 · " +
         "Tickets " + p.tickets + "/23" + (tk ? " (" + tk.late.length + " late of " + tk.owned + " due or handled" + (tk.badN ? ", " + tk.badN + " 2+ days late counted twice" : "") + ")" : " (not loaded yet)") + " · " +
-        "Tickets/hr " + p.vol + "/15" + (v.pts == null ? " (not judged)" : " (" + (v.rate || 0).toFixed(1) + " vs group " + (v.avg || 0).toFixed(1) + (v.phoneOnly ? ", phone-only: calls + follow-ups" : "") + ")") + " · " +
-        "ES " + p.es + "/5" + (e && e.rate !== null ? " (" + (e.rate * 100).toFixed(1) + "%)" : "") + " · CSAT " + p.csat + "/12. 100 = every part met.";
+        "Tickets/hr " + p.vol + "/" + W.vol + (v.pts == null ? " (not judged)" : " (" + (v.rate || 0).toFixed(1) + " vs group " + (v.avg || 0).toFixed(1) + (v.phoneOnly ? ", phone-only: calls + follow-ups" : "") + ")") + " · " +
+        "ES " + p.es + "/5" + (e && e.rate !== null ? " (" + (e.rate * 100).toFixed(1) + "%)" : "") + " · CSAT " + p.csat + "/12 · FCR " + (p.fcr != null ? p.fcr : W.fcr) + "/5" +
+        (r.fcr && r.fcr.ratio !== null ? " (" + Math.round(r.fcr.pct * 100) + "% vs " + Math.round(r.fcr.expPct * 100) + "% expected)" : "") + ". 100 = every part met.";
     }
     function ticketCell(r) {
       var t = r.tk;
@@ -1163,7 +1192,7 @@
 
     // One Performance row's cells after the name (Score .. Logged in). Shared by the board and the agents' own
     // scorecard (saveLiveScores), so both always show the same numbers.
-    var BOARD_COLS = ["Score", "In/Out/Fol", "Calls/hr", "Email/Fol", "Tickets/hr", "Talk", "RNA", "Ready", "Start", "Lunch", "Tickets", "ES 30d", "CSAT 60d", "Logged in"];
+    var BOARD_COLS = ["Score", "In/Out/Fol", "Calls/hr", "Email/Fol", "Tickets/hr", "Talk", "RNA", "Ready", "Start", "Lunch", "Tickets", "ES 30d", "CSAT 60d", "FCR 30d", "Logged in"];
     function boardCells(r) {
       return [
         "<td class='num' title='" + esc(scoreTitle(r)) + "'><b class='" + scoreGrade(r.score) + "'>" + Math.round(r.score) + "</b></td>",
@@ -1176,7 +1205,7 @@
           : "<span class='muted' title='" + (r.lateConf && r.lateConf !== "confirmed" ? "First login not confirmed (see Logins today), so not counted" : "On time, or no schedule") + "'>" + (r.lateConf && r.lateConf !== "confirmed" ? "?" : "ok") + "</span>") + "</td>",
         "<td class='num'>" + (r.lunchOver ? "<span class='" + (r.lunchLvl === "crit" ? "hot" : "warmn") + "' title='Lunch ran " + r.lunchOver + " min over the hour'>+" + r.lunchOver + "m</span>" : "<span class='muted'>ok</span>") + "</td>",
         "<td class='num'>" + ticketCell(r) + "</td>", "<td class='num'>" + esCell(r) + "</td>", "<td class='num'>" + csatCell(r) + "</td>",
-        "<td class='num'>" + fmtDur(r.login) + "</td>"
+        "<td class='num'>" + fcrCell(r) + "</td>", "<td class='num'>" + fmtDur(r.login) + "</td>"
       ];
     }
 
@@ -1196,7 +1225,7 @@
       if (!polls.length) return { empty: true };
       var saved = { hist: S.hist, abandons: S.abandons, agents: S.liveAgents, loginByName: S.loginByName, intervalSec: S.intervalSec, waits: S.waits, unrank: S.unrankOverride };
       S.unrankOverride = dayUnrank || [];
-      S.waits = { rows: dayWaits && dayWaits.rows, avail: dayWaits && dayWaits.avail, work: dayWaits && dayWaits.work, workTimed: !!(dayWaits && dayWaits.workTimed), es: dayWaits && dayWaits.es, csat: dayWaits && dayWaits.csat, other: extra.other };   // that day's server checks (null = not tracked yet that day); other = next morning (overnight)
+      S.waits = { rows: dayWaits && dayWaits.rows, avail: dayWaits && dayWaits.avail, work: dayWaits && dayWaits.work, workTimed: !!(dayWaits && dayWaits.workTimed), es: dayWaits && dayWaits.es, csat: dayWaits && dayWaits.csat, fcr: dayWaits && dayWaits.fcr, other: extra.other };   // that day's server checks (null = not tracked yet that day); other = next morning (overnight)
       try {
         S.intervalSec = 60;   // the snapshots' cadence
         var t0 = Date.parse(polls[0].ts), t1 = Date.parse(polls[polls.length - 1].ts);
@@ -1243,6 +1272,7 @@
         ready: rd(r.ready, 3), lateMin: r.lateMin ? Math.round(r.lateMin) : 0, lunchOver: r.lunchOver || 0,
         tkLate: tk ? tk.late.length : null, tkDue: tk ? tk.owned : null,
         es: e && e.rate !== null ? rd(e.rate, 4) : null, csat: c && c.pct !== null ? rd(c.pct, 4) : null, csatN: c ? c.n : null,
+        fcr: r.fcr && r.fcr.pct !== null ? rd(r.fcr.pct, 4) : null, fcrN: r.fcr ? r.fcr.n : null,
         login: Math.round(r.login || 0),
         // Exact times for the Agent View's hovers (2026-11-02), as PT minutes of the day: first login, scheduled start,
         // and the lunch the Lunch column judged (lunchTo null = no end seen).
@@ -1256,7 +1286,7 @@
       var rows = d.rows.concat(d.email || []).filter(function (r) { return !r.sup; });
       var scores = rows.filter(function (r) { return !r.offRank; }).map(function (r) { return r.score; });
       return {
-        v: 13, partial: d.from - Date.parse(ptMidnightIsoOf(ymd)) > 30 * 60000,
+        v: 14, partial: d.from - Date.parse(ptMidnightIsoOf(ymd)) > 30 * 60000,
         team: { answered: d.answered, abandoned: d.abandoned, talk: Math.round(d.talk), outbound: rows.reduce(function (t, r) { return t + (r.outbound || 0); }, 0),
           scored: rows.length, avg: scores.length ? scores.reduce(function (t, v) { return t + v; }, 0) / scores.length : null },
         agents: rows.map(function (r) {
@@ -1275,7 +1305,7 @@
       switch (col) {
         case "Score":
           return "Ready " + p.ready + "/25 · " + (r.email ? "Pickup " + p.pickup : "RNA " + p.rna) + "/10 · Start " + p.start + "/5 · Lunch " + p.lunch + "/5 · " +
-            "Tickets " + p.tickets + "/23 · Tickets/hr " + p.vol + "/15 · ES " + p.es + "/5 · CSAT " + p.csat + "/12 = " + Math.round(r.score) + " of 100.";
+            "Tickets " + p.tickets + "/23 · Tickets/hr " + p.vol + "/" + W.vol + " · ES " + p.es + "/5 · CSAT " + p.csat + "/12 · FCR " + (p.fcr != null ? p.fcr : W.fcr) + "/5 = " + Math.round(r.score) + " of 100.";
         case "In/Out/Fol":
           return r.email ? "" : pl(r.answered || 0, "queue call") + " answered · " + pl(r.outbound || 0, "outbound call") + " · " +
             (r.followups == null ? "follow-ups not loaded" : pl(r.followups, "follow-up") + " (earlier call tickets you replied to or solved today, and Teams calls of 5+ min)") + ".";
@@ -1285,7 +1315,7 @@
           return pl(took, "email or webform ticket") + " you took today · " + pl(efol, "follow-up") + " (email and webform tickets you replied to or solved without taking them today).";
         case "Tickets/hr":
           return (u.total || 0) + " tickets in " + fmtDur(r.login) + ": " + (u.calls || 0) + " calls + " + (u.phoneOnly ? "" : (u.taken || 0) + " email/webform taken + ") + (u.fol || 0) + " follow-ups" + (u.phoneOnly ? " (phone only: email/webform taken isn't counted)" : "") + ". " +
-            (u.pts == null ? "Not judged yet (under 2 logged-in hours): 15/15." : p.vol + "/15 points.");
+            (u.pts == null ? "Not judged yet (under 2 logged-in hours): " + W.vol + "/" + W.vol + "." : p.vol + "/" + W.vol + " points.");
         case "Talk":
           return r.email ? "" : "Talk time on your answered calls today.";
         case "RNA":
@@ -1307,6 +1337,11 @@
         case "CSAT 60d":
           return !c ? "" : (c.pct === null ? "Under " + c.min + " ratings in 60 days: not judged, 12/12." :
             c.good + " good and " + c.bad + " bad ratings, last 60 days = " + Math.round(c.pct * 100) + "%. 70% or lower = 0 points. " + p.csat + "/12.");
+        case "FCR 30d":
+          var fc = r.fcr;
+          return !fc ? "" : (fc.ratio === null ? "Under " + fc.min + " closed tickets in 30 days: not judged, 5/5." :
+            fc.f + " of your " + fc.n + " tickets closed in the last 30 days were resolved on first contact (never reopened or reassigned, at most 1 public reply, a phone ticket solved the same day) = " +
+            Math.round(fc.pct * 100) + "%. Expected for your mix of phone and email: " + Math.round(fc.expPct * 100) + "%. At or above expected = 5 points, half of it or less = 0. " + p.fcr + "/5.");
         case "Logged in":
           return "Your logged-in time today.";
       }
@@ -1402,6 +1437,8 @@
       ticketTimeliness: ticketTimeliness,
       esFor: esFor,
       csatFor: csatFor,
+      fcrFor: fcrFor,
+      fcrCell: fcrCell,
       tkStart: tkStart,
       ticketTimeliness2: ticketTimeliness2,
       es2For: es2For,
